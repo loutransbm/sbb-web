@@ -13,6 +13,7 @@ hub: internship-j1
 read_next: ["sbb-icef-lam-viec-dai-hoc-dien-luc", "sbb-icef-gap-3-truong-haui", "con-di-j1-ai-chiu-trach-nhiem"]
 published: 2026-10-19
 featured: true
+pinned: true
 ---
 SBB Institute trân trọng đón tiếp ông SunYung Hwang, CEO ICEF, trực tiếp đến thăm, làm việc và ký kết hợp tác tại văn phòng SBB ở Việt Nam. Sự kiện đánh dấu bước tiến quan trọng trong quan hệ hợp tác giữa hai bên, hướng tới phát triển cơ hội thực tập, đào tạo và giao lưu văn hóa tại Hoa Kỳ dành cho ứng viên Việt Nam.
 

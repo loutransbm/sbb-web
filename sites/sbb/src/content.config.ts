@@ -72,7 +72,8 @@ const news = defineCollection({
     published: z.coerce.date(),
     featured: z.boolean().optional(),
     // Ghim lên đầu trang News + thẻ lớn trang chủ, bất kể ngày đăng
-    pinned: z.boolean().optional(),
+    // true = ghim; số = ghim có thứ tự (1 đứng đầu). Bài ghim nằm trên mọi bài thường.
+    pinned: z.union([z.boolean(), z.number()]).optional(),
   })
 });
 

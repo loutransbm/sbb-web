@@ -13,6 +13,7 @@ hub: internship-j1
 read_next: ["sbb-icef-lam-viec-dai-hoc-dien-luc", "phan-biet-j1-intern-va-trainee", "dieu-kien-tham-gia-j1"]
 published: 2026-11-05
 featured: false
+pinned: true
 ---
 Ngày 5/11 vừa qua, SBB Institute đã phối hợp cùng Trường Đại học Điện lực tổ chức hội thảo **Thực tập và đào tạo tại Hoa Kỳ, Chương trình trao đổi văn hóa J-1 Intern / Trainee**, nhằm giúp sinh viên tiếp cận thông tin rõ ràng về cơ hội thực tập, đào tạo và trao đổi văn hóa tại Hoa Kỳ.
 

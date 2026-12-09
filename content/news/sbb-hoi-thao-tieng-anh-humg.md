@@ -12,6 +12,7 @@ hub: tu-duy-ra-the-gioi
 read_next: ["thoi-quen-cong-so-nuoc-ngoai", "tu-duy-toan-cau-la-gi", "hoi-thao-j1-dai-hoc-dien-luc"]
 published: 2026-11-12
 featured: false
+pinned: true
 ---
 SBB Institute trân trọng cảm ơn Trường Đại học Mỏ - Địa chất (HUMG) và Trung tâm Ngoại ngữ - Tin học HUMG đã mời đại diện SBB tham dự và chia sẻ tại Hội thảo Tiếng Anh HUMG 2026 **"Future Ready: Connect to the World"**, diễn ra ngày 27/10/2026.
 

@@ -13,6 +13,7 @@ hub: internship-j1
 read_next: ["sbb-icef-ky-ket-hop-tac", "phan-biet-j1-intern-va-trainee", "dieu-kien-tham-gia-j1"]
 published: 2026-10-27
 featured: false
+pinned: true
 ---
 SBB Institute cùng đại diện tổ chức bảo trợ ICEF đã có buổi gặp gỡ, làm việc với đại diện Trường Kinh tế, Trường Cơ khí - Ô tô và Trường Điện - Điện tử thuộc Đại học Công nghiệp Hà Nội (HaUI), trao đổi về định hướng kết nối chương trình thực tập, đào tạo và trao đổi văn hóa tại Hoa Kỳ dành cho sinh viên.
 
