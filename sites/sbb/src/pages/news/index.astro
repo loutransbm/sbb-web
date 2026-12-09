@@ -371,7 +371,10 @@ const seriesCover = (posts.find((p) => p.slug === 'visa-j1-la-gi') || posts.find
   /* wrapper y hệt about: lề 4rem mỗi bên desktop, z nổi trên glow beam */
   .news-hero .about-hero-wrap { position: relative; z-index: 1; width: calc(100% - 4rem); max-width: 120rem; margin-inline: auto; }
   /* pill đè cuối "OUR BLOG" (desktop) — xóa inline style, dùng CSS */
-  .about-hero-head .cs-glass-pill { margin-left: -1rem; transform: translateY(2.6rem); }
+  /* pill đứng SAU "OUR BLOG", không đè chữ G và không đổ bóng lên "INSIGHTS" (trước đây chườm -1rem làm mờ G + tối chữ S) */
+  .about-hero-head .cs-glass-pill { margin-left: clamp(1.5rem, 3vw, 3rem); transform: translateY(1.2rem); }
+  /* bóng pill nhẹ, không đổ đen lên chữ xung quanh ("INSIGHTS", "& REAL") */
+  .about-hero-head .cs-glass-pill { box-shadow: 0 12px 26px -14px rgba(0,0,0,.5), 0 0 40px rgba(242,66,11,.12), inset 0 1px 1px rgba(255,255,255,.12); }
   /* SPOTLIGHT kiểu OMNI cho "OUR BLOG": quầng cam LỚN-RỰC LỆCH PHẢI (sau "& MARKETING TRENDS"),
      nửa trái "OUR BLOG / INSIGHTS" để TỐI. Khớp 100% độ rực/màu các trang (about/programs).
      Màu = ramp footer: peach 255,112,60 -> cam 248,82,26 -> brand #f2420b. */
