@@ -31,8 +31,10 @@ const posts = entries
     date: fmtDate(e.data.published),
     ts: e.data.published.getTime(),
     href: `/news/${e.id}`,
+    pinned: !!e.data.pinned,
   }))
-  .sort((a, b) => b.ts - a.ts);
+  // Bài ghim (pinned) luôn đứng đầu, còn lại theo ngày mới nhất
+  .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts));
 const catOrder = ['Tin SBB', 'Visa & Hồ sơ', 'Ngành & Công việc', 'Chi phí & Thuế', 'Cuộc sống ở Mỹ', 'Sau chương trình'];
 const present = Array.from(new Set(posts.map((p) => p.cat)));
 present.sort((a, b) => ((catOrder.indexOf(a) + 1) || 99) - ((catOrder.indexOf(b) + 1) || 99));

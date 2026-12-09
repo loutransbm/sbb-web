@@ -14,6 +14,7 @@ hub: internship-j1
 read_next: ["phan-biet-j1-intern-va-trainee", "dieu-kien-tham-gia-j1", "quy-trinh-xin-visa-j1"]
 published: 2026-10-20
 featured: true
+pinned: true
 ---
 **Tóm tắt.** Chiều 15/10/2026, Trường Đại học Điện lực (EPU, trực thuộc Bộ Công Thương) có buổi làm việc với SBB Institute và đối tác Hoa Kỳ ICEF, Inc. Nội dung chính là khả năng hợp tác để sinh viên EPU sang Mỹ thực tập và đào tạo nghề theo diện visa J-1 Intern và J-1 Trainee. Tại buổi làm việc, SBB trình bày chi tiết chương trình, định hướng tuyển sinh và chính sách tài chính áp dụng cho sinh viên Nhà trường.
 

@@ -71,6 +71,8 @@ const news = defineCollection({
     read_next: z.array(z.string()).min(2).max(3),
     published: z.coerce.date(),
     featured: z.boolean().optional(),
+    // Ghim lên đầu trang News + thẻ lớn trang chủ, bất kể ngày đăng
+    pinned: z.boolean().optional(),
   })
 });
 
