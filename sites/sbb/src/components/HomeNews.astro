@@ -19,7 +19,10 @@ const all = (await getCollection('news')).sort(
 );
 // Thẻ lớn = bài ghim hạng cao nhất; không có bài ghim thì lấy tin hoạt động mới nhất
 const lead = all.find((e) => e.data.pinned) ?? all.find((e) => e.data.loai === 'update') ?? all[0];
-const side = all.filter((e) => e.id !== lead?.id).slice(0, 2);
+// 2 thẻ nhỏ = 2 bài mới nhất còn lại (theo ngày, không theo ghim)
+const side = all.filter((e) => e.id !== lead?.id)
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
+  .slice(0, 2);
 
 const fmt = (d: Date) =>
   en
