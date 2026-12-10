@@ -7,6 +7,7 @@ const cumLabels = {
   'internship-j1': 'Internship J-1', 'reality-check': 'Reality Check',
   'tu-duy-ra-the-gioi': 'Tư duy ra thế giới', 'grp': 'GRP',
   'office-tour': 'Office Tour', 'tieng-noi-hanh-trinh': 'Tiếng nói hành trình',
+  'du-hoc': 'Du học', 'trai-he-dong': 'Trại hè & trại đông',
 };
 // Gom bài J-1 theo chủ đề cho bộ lọc gọn; bài cụm khác dùng nhãn cụm.
 function themeOf(slug, cum, loai) {
@@ -38,7 +39,7 @@ const posts = entries
   .sort((a, b) => b.ts - a.ts);
 // Khối nổi bật (Đáng chú ý): bài ghim đứng trước (theo hạng), sau đó bài mới nhất
 const highlight = [...posts].sort((a, b) => (a.pin - b.pin) || (b.ts - a.ts));
-const catOrder = ['Tin SBB', 'Visa & Hồ sơ', 'Ngành & Công việc', 'Chi phí & Thuế', 'Cuộc sống ở Mỹ', 'Sau chương trình'];
+const catOrder = ['Tin SBB', 'Du học', 'Trại hè & trại đông', 'Office Tour', 'Visa & Hồ sơ', 'Ngành & Công việc', 'Chi phí & Thuế', 'Cuộc sống ở Mỹ', 'Sau chương trình'];
 const present = Array.from(new Set(posts.map((p) => p.cat)));
 present.sort((a, b) => ((catOrder.indexOf(a) + 1) || 99) - ((catOrder.indexOf(b) + 1) || 99));
 const blogCats = [{ id: 'all', label: 'Tất cả' }, ...present.map((c) => ({ id: c, label: c }))];

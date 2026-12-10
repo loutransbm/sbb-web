@@ -54,7 +54,8 @@ const news = defineCollection({
     hero: z.string().optional(),    // ảnh đầu bài
     cum_chinh: z.enum([
       'tu-duy-ra-the-gioi', 'reality-check', 'internship-j1',
-      'grp', 'office-tour', 'tieng-noi-hanh-trinh'
+      'grp', 'office-tour', 'tieng-noi-hanh-trinh',
+      'du-hoc', 'trai-he-dong'
     ]),
     lang_kinh: z.enum(['sinh-vien', 'phu-huynh']).default('sinh-vien'),
     loai: z.enum([
@@ -62,7 +63,7 @@ const news = defineCollection({
       'path-step', 'resource', 'update', 'voice'
     ]),
     chuong_trinh: z.array(
-      z.enum(['j1', 'trainee', '407', 'office-tour', 'grp'])
+      z.enum(['j1', 'trainee', '407', 'office-tour', 'grp', 'du-hoc', 'trai-he-dong'])
     ).max(2).optional(),
     giai_doan: z.enum([
       'kham-pha', 'hieu', 'chuan-bi', 'hanh-dong'
