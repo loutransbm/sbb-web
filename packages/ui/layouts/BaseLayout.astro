@@ -87,7 +87,7 @@ const orgSchema = {
     .has-js [data-reveal="rotate"]{ transform: rotate(-2.5deg) translate3d(0, 40px, 0); transform-origin: left bottom; }
     .has-js [data-reveal].is-in, .has-js .reveal.is-in {
       opacity: 1; transform: none;
-      transition: opacity 1.5s cubic-bezier(.16,1,.3,1), transform 1.5s cubic-bezier(.16,1,.3,1);
+      transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
     }
 
     /* Stagger: các con lần lượt hiện */
@@ -96,15 +96,15 @@ const orgSchema = {
     }
     .has-js [data-reveal-stagger].is-in > *, .has-js .reveal-stagger.is-in > * {
       opacity: 1; transform: none;
-      transition: opacity 1.3s cubic-bezier(.16,1,.3,1), transform 1.3s cubic-bezier(.16,1,.3,1);
+      transition: opacity .55s cubic-bezier(.16,1,.3,1), transform .55s cubic-bezier(.16,1,.3,1);
     }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(1) { transition-delay: .10s; }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(2) { transition-delay: .25s; }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(3) { transition-delay: .40s; }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(4) { transition-delay: .55s; }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(5) { transition-delay: .70s; }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(6) { transition-delay: .85s; }
-    .has-js [data-reveal-stagger].is-in > *:nth-child(n+7) { transition-delay: 1.0s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(1) { transition-delay: .04s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(2) { transition-delay: .10s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(3) { transition-delay: .16s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(4) { transition-delay: .22s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(5) { transition-delay: .28s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(6) { transition-delay: .34s; }
+    .has-js [data-reveal-stagger].is-in > *:nth-child(n+7) { transition-delay: .40s; }
 
     @media (prefers-reduced-motion: reduce) {
       .has-js [data-reveal], .has-js .reveal,
@@ -241,7 +241,7 @@ const orgSchema = {
       }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
+      }, { rootMargin: '0px 0px 12% 0px', threshold: 0 }); // hiện SỚM: bắt đầu khi khối còn cách mép dưới ~12% màn hình (trước là -15% = phải lọt vào mới hiện -> cuộn nhanh thấy trống)
       targets.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
     })();
   </script>

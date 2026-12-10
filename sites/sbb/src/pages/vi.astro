@@ -17,7 +17,7 @@ import HomeNews from '../components/HomeNews.astro';
     <div class="container omni-hero__inner">
       
       <div class="hero-col hero-col--left">
-        <div class="campaign-box hero-anim" style="animation-delay: 0.2s">
+        <div class="campaign-box hero-anim" style="animation-delay: 0.07s">
           <h2 class="campaign-heading">PRACTICAL<br/>TRAINING</h2>
           <p class="campaign-sub">
             Chúng tôi đồng hành cùng bạn xây dựng lộ trình sự nghiệp toàn cầu.
@@ -25,26 +25,27 @@ import HomeNews from '../components/HomeNews.astro';
           <a href="#case-studies" class="campaign-link">CASE STUDIES</a>
         </div>
 
-        <div class="stat-card stat-card--left hero-anim" style="animation-delay: 0.6s">
+        <div class="stat-card stat-card--left hero-anim" style="animation-delay: 0.21s">
           <div class="stat-number">86%</div>
           <p class="stat-text">Học viên đạt tăng trưởng thu nhập >50% trong 12 tháng hoặc thăng tiến lên quản lý quốc tế.</p>
         </div>
       </div>
 
-      <div class="hero-col hero-col--center hero-anim" style="animation-delay: 0.4s">
+      <div class="hero-col hero-col--center hero-anim" style="animation-delay: 0.14s">
         <div class="central-artwork-frame">
-          <div class="artwork-image" style="background-image: url('/images/hero_student_transparent.png');"></div>
+          <link rel="preload" as="image" href="/images/hero_student_transparent.webp" fetchpriority="high" />
+          <div class="artwork-image" style="background-image: url('/images/hero_student_transparent.webp');"></div>
           <div class="artwork-glow"></div>
         </div>
       </div>
 
       <div class="hero-col hero-col--right">
-        <div class="stat-card stat-card--right hero-anim" style="animation-delay: 1.0s">
+        <div class="stat-card stat-card--right hero-anim" style="animation-delay: 0.35s">
           <div class="stat-number">5,000+</div>
           <p class="stat-text">Cơ hội thực tập &amp; làm việc thực chất qua mạng lưới đối tác toàn cầu.</p>
         </div>
 
-        <div class="agency-box hero-anim" style="animation-delay: 0.8s">
+        <div class="agency-box hero-anim" style="animation-delay: 0.28s">
           <h2 class="agency-heading">GLOBAL<br/>INTERNSHIPS</h2>
           
           <div class="action-pill-row">
@@ -57,8 +58,8 @@ import HomeNews from '../components/HomeNews.astro';
       </div>
 
       <div class="hero-bottom-row">
-        <div class="giant-bg-text hero-anim" style="animation-delay: 1.2s">SBB</div>
-        <div class="social-links hero-anim" style="animation-delay: 1.4s">
+        <div class="giant-bg-text hero-anim" style="animation-delay: 0.42s">SBB</div>
+        <div class="social-links hero-anim" style="animation-delay: 0.49s">
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </a>
@@ -1918,7 +1919,7 @@ import HomeNews from '../components/HomeNews.astro';
     100% { opacity: 1; filter: blur(0); }
   }
   .hero-anim {
-    animation: heroElementIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: heroElementIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
   
   .giant-bg-text {
