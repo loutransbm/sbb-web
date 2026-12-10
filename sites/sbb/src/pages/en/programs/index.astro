@@ -45,7 +45,7 @@ const caseStudies = [
         </span>
         <span class="about-tail about-tail--dim">
           <span class="cs-text-white">ONE START</span>
-          <span class="cs-text-white">FOUR PATHS</span>
+          <span class="cs-text-white">FIVE PATHS</span>
         </span>
       </div>
       <!-- Hàng lọc chương trình — sà đáy hero (giống filter case studies Omni) -->
@@ -70,8 +70,19 @@ const caseStudies = [
           </div>
         </a>
 
-        <a class="service-card pr-prog-card s-pos-2" data-cat="learning" href="/programs/office-tour">
+        <a class="service-card pr-prog-card s-pos-5" data-cat="learning" href="/programs/du-hoc">
           <div class="s-card-number">02</div>
+          <div class="s-card-icon-wrapper">
+            <img src="/study-abroad-icon.svg" alt="Study Abroad" class="s-icon-image" />
+          </div>
+          <div class="s-card-content">
+            <h3 class="s-card-title">STUDY ABROAD</h3>
+            <p class="s-card-desc">Study in the UK, Canada or the US, from high school to master’s. SBB guides you from choosing a school to your visa.</p>
+          </div>
+        </a>
+
+        <a class="service-card pr-prog-card s-pos-2" data-cat="learning" href="/programs/office-tour">
+          <div class="s-card-number">03</div>
           <div class="s-card-icon-wrapper">
             <img src="/plane-3d-nobg.png" alt="Office Tour 3D Plane" class="s-icon-image" />
           </div>
@@ -84,7 +95,7 @@ const caseStudies = [
 
         <div class="services-row services-row--bottom">
         <a class="service-card pr-prog-card s-pos-3" data-cat="learning" href="/learn">
-          <div class="s-card-number">03</div>
+          <div class="s-card-number">04</div>
           <div class="s-card-icon-wrapper">
             <img src="/grp-3d-globe-nobg.png" alt="GRP Foundation 3D" class="s-icon-image" />
           </div>
@@ -95,7 +106,7 @@ const caseStudies = [
         </a>
 
         <a class="service-card pr-prog-card s-pos-4" data-cat="practical" href="/programs/career-training">
-          <div class="s-card-number">04</div>
+          <div class="s-card-number">05</div>
           <div class="s-card-icon-wrapper">
             <img src="/career-3d-nobg-v2.png" alt="Career Training 3D" class="s-icon-image" />
           </div>
@@ -639,7 +650,7 @@ const caseStudies = [
   /* OUR → PROGRAMS: dịch verb phải để mép phải đuôi thẳng mép phải dòng 1 */
   .pr-programs-head .about-verb { margin-left: 0; }
   .pr-programs-head .about-tail--dim { align-items: flex-start; text-align: left; margin-left: 0.45em; }
-  /* Dimmer secondary tail → muted blue (ONE START / FOUR PATHS). */
+  /* Dimmer secondary tail → muted blue (ONE START / FIVE PATHS). */
   .pr-programs-head .about-tail--dim .cs-text-white { color: rgba(242, 66, 11, 0.55); }
   .pr-how-head .about-tail--left .cs-text-white { color: rgba(242, 66, 11, 0.55); }
   /* HERO-tall: cụm OUR PROGRAMS chiếm gần trọn màn hình; flex-col để hàng lọc sà ĐÁY hero */
@@ -796,6 +807,7 @@ const caseStudies = [
   .s-pos-2 .s-icon-image { width: 28rem; }
   .s-pos-3 .s-icon-image { width: 10.5rem; }
   .s-pos-4 .s-icon-image { width: 10.8rem; }
+  .s-pos-5 .s-icon-image { width: 11rem; animation: none; transform: translateY(-12%); }
 
   .s-card-content {
     bottom: 2rem;
@@ -848,7 +860,7 @@ const caseStudies = [
       transform: none !important; width: 100% !important; height: 11.5rem !important;  /* TO (184px) + hạ xuống cho tâm vào GIỮA khoảng trống số↔chữ */
     }
     .s-icon-image,
-    .s-pos-1 .s-icon-image, .s-pos-2 .s-icon-image, .s-pos-3 .s-icon-image, .s-pos-4 .s-icon-image {
+    .s-pos-1 .s-icon-image, .s-pos-2 .s-icon-image, .s-pos-3 .s-icon-image, .s-pos-4 .s-icon-image, .s-pos-5 .s-icon-image {
       width: auto !important; height: 100% !important; max-width: 80% !important; max-height: 100% !important;
       object-fit: contain !important; animation: none !important;
     }
@@ -1053,7 +1065,7 @@ const caseStudies = [
       width: 42vw !important; min-width: 158px !important; max-width: 196px !important;
       min-height: 0 !important; padding: 0.95rem 0.9rem !important; gap: 0.32rem !important;   /* card CAO hơn chút */
     }
-    /* "ONE START / FOUR PATHS" căn SÁT mép trái = thẳng OUR/PROGRAMS (bỏ indent 0.45em) */
+    /* "ONE START / FIVE PATHS" căn SÁT mép trái = thẳng OUR/PROGRAMS (bỏ indent 0.45em) */
     .pr-programs-head .about-tail--dim { margin-left: 0 !important; }
     /* about-cases-head: pill CONTENT REEL đè cạnh CASE (y về about) */
     .about-cases-head { position: relative !important; }

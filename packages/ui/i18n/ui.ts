@@ -33,6 +33,7 @@ export const EN_ROUTES = new Set<string>([
   '/programs/roi-j1',
   '/programs/407',
   '/programs/office-tour',
+  '/programs/du-hoc',
   '/placements',
   '/apply',
   '/learn',

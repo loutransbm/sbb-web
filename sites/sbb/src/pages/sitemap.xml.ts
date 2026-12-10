@@ -22,6 +22,7 @@ export const GET: APIRoute = async () => {
     ['/programs/407', 'weekly', '0.8'],
     ['/programs/grp', 'weekly', '0.7'],
     ['/programs/office-tour', 'monthly', '0.5'],
+    ['/programs/du-hoc', 'weekly', '0.8'],
     ['/learn', 'weekly', '0.7'],
     ['/placements', 'daily', '0.8'],
     ['/news', 'daily', '0.8'],

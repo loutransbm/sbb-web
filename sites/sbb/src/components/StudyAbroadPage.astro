@@ -1,0 +1,268 @@
+---
+// Trang chương trình DU HỌC (Anh, Canada, Mỹ). Dùng chung VI/EN qua prop lang.
+// Hệ dark-fire đồng bộ: hero cascade cs-header + beam, card KÍNH CHUẨN (CLAUDE.md mục B).
+const { lang = 'vi' } = Astro.props;
+const en = lang === 'en';
+const p = (path) => (en ? `/en${path}` : path);
+
+const t = en ? {
+  badge: 'Study abroad',
+  lead: 'Study in the UK, Canada or the US: high school, college, bachelor’s or master’s. SBB works with you from choosing a field and a school to your application and visa.',
+  ctaMain: 'Talk to an SBB advisor', ctaSub: 'Read study-abroad guides',
+  countriesEyebrow: 'Where', countriesTitle: 'Three countries, three ways to study',
+  countries: [
+    { name: 'United Kingdom', tag: 'UK', body: 'Shorter degrees: most bachelor’s take 3 years in England, and many taught master’s take about 1 year. You go straight into your subject from year one.' },
+    { name: 'Canada', tag: 'CA', body: 'Public colleges and universities in a safe, welcoming setting. Most study permit applications need a provincial attestation letter and proof of funds.' },
+    { name: 'United States', tag: 'US', body: 'The widest choice of schools. A 4-year bachelor’s with a broad first two years, and OPT work rights after graduation.' },
+  ],
+  levelsEyebrow: 'Levels', levelsTitle: 'From high school to master’s',
+  levels: [
+    ['High school', 'For students who want to get used to studying abroad early, with homestay or boarding.'],
+    ['College', 'Practical, career-focused programmes, often a lower-cost route.'],
+    ['Bachelor’s', 'A full degree, chosen around the career you want to build.'],
+    ['Master’s', 'Specialise faster, especially with 1-year UK programmes.'],
+  ],
+  stepsEyebrow: 'How SBB helps', stepsTitle: 'With you at every step',
+  steps: [
+    ['Find your direction', 'We start from your strengths and the career you want, then pick the field and the country.'],
+    ['Choose schools within budget', 'We compare total costs for the whole course, not just one year’s tuition.'],
+    ['English', 'IELTS preparation with IELTS Mind, SBB’s in-house English centre.'],
+    ['Applications', 'Essays, statement of purpose, recommendation letters and school forms.'],
+    ['Visa and finances', 'A clear financial file and visa application, prepared to each country’s rules.'],
+    ['Before you fly', 'Accommodation, insurance and getting ready to live and study abroad.'],
+  ],
+  feeNote: 'SBB does not charge students a study-abroad advising fee.',
+  readEyebrow: 'Read more', readTitle: 'Study-abroad guides',
+  ctaTitle: 'Not sure where to start?', ctaBody: 'Tell SBB your goals and budget. We will suggest a direction that fits.',
+} : {
+  badge: 'Du học',
+  lead: 'Du học Anh, Canada, Mỹ: trung học, cao đẳng, cử nhân hay thạc sĩ. SBB đồng hành từ chọn ngành, chọn trường đến hồ sơ nhập học và visa.',
+  ctaMain: 'Trao đổi với tư vấn viên SBB', ctaSub: 'Đọc cẩm nang du học',
+  countriesEyebrow: 'Quốc gia', countriesTitle: 'Ba nước, ba cách học',
+  countries: [
+    { name: 'Vương quốc Anh', tag: 'UK', body: 'Học ngắn hơn: cử nhân ở Anh (England) phần lớn 3 năm, nhiều chương trình thạc sĩ khoảng 1 năm. Vào thẳng ngành ngay từ năm nhất.' },
+    { name: 'Canada', tag: 'CA', body: 'Trường công, môi trường an toàn, thân thiện. Phần lớn hồ sơ giấy phép du học cần thư xác nhận của tỉnh và chứng minh tài chính.' },
+    { name: 'Hoa Kỳ', tag: 'US', body: 'Nhiều lựa chọn trường nhất. Cử nhân 4 năm, 2 năm đầu học rộng, có OPT để làm việc sau tốt nghiệp.' },
+  ],
+  levelsEyebrow: 'Bậc học', levelsTitle: 'Từ trung học đến thạc sĩ',
+  levels: [
+    ['Trung học', 'Cho học sinh muốn làm quen môi trường quốc tế sớm, ở homestay hoặc nội trú.'],
+    ['Cao đẳng', 'Chương trình thực hành, sát nghề, thường là con đường tiết kiệm chi phí hơn.'],
+    ['Cử nhân', 'Tấm bằng đầy đủ, chọn theo nghề nghiệp muốn theo đuổi.'],
+    ['Thạc sĩ', 'Chuyên sâu nhanh, nhất là các chương trình 1 năm ở Anh.'],
+  ],
+  stepsEyebrow: 'SBB đồng hành', stepsTitle: 'Cùng bạn ở từng bước',
+  steps: [
+    ['Định hướng', 'Bắt đầu từ thế mạnh và nghề nghiệp bạn muốn, rồi mới chọn ngành và chọn nước.'],
+    ['Chọn trường vừa ngân sách', 'So tổng chi phí cả khóa học, không chỉ học phí một năm.'],
+    ['Tiếng Anh', 'Luyện IELTS cùng IELTS Mind, trung tâm tiếng Anh của SBB.'],
+    ['Hồ sơ nhập học', 'Bài luận, thư trình bày mục đích học tập, thư giới thiệu và hồ sơ trường.'],
+    ['Visa và tài chính', 'Hồ sơ tài chính rõ ràng, hồ sơ visa đúng quy định từng nước.'],
+    ['Trước khi bay', 'Chỗ ở, bảo hiểm và chuẩn bị để sống, học ở nước ngoài.'],
+  ],
+  feeNote: 'SBB không thu phí dịch vụ tư vấn du học từ học sinh.',
+  readEyebrow: 'Đọc thêm', readTitle: 'Cẩm nang du học',
+  ctaTitle: 'Chưa biết bắt đầu từ đâu?', ctaBody: 'Cho SBB biết mục tiêu và ngân sách của bạn. SBB sẽ gợi ý hướng đi phù hợp.',
+};
+
+const reads = [
+  { slug: 'du-hoc-anh-va-my-khac-nhau', vi: 'Du học Anh hay Mỹ: khác nhau ở đâu', en: 'UK or US: how they differ' },
+  { slug: 'du-hoc-canada-chi-phi-can-tinh', vi: 'Du học Canada: các khoản chi phí cần tính', en: 'Canada: the costs to add up' },
+  { slug: 'f1-va-j1-khac-nhau', vi: 'Visa F-1 và J-1 khác nhau thế nào', en: 'F-1 vs J-1' },
+  { slug: 'trai-he-trai-dong-my-canada-anh', vi: 'Trại hè, trại đông ở Mỹ, Canada, Anh', en: 'Summer and winter camps' },
+];
+---
+
+<section class="sa-hero">
+  <div class="sa-beam" aria-hidden="true"></div>
+  <div class="sa-wrap">
+    <span class="sa-badge">{t.badge}</span>
+    <div class="cs-header sa-title">
+      <div class="cs-line cs-line-1"><span class="cs-text-white">STUDY</span></div>
+      <div class="cs-line cs-line-1"><span class="cs-text-white">ABROAD</span></div>
+    </div>
+    <p class="sa-lead">{t.lead}</p>
+    <div class="sa-actions">
+      <a href={p('/apply')} class="sa-btn sa-btn--primary">{t.ctaMain}</a>
+      <a href="#sa-read" class="sa-btn">{t.ctaSub}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sa-section">
+  <div class="sa-container">
+    <p class="sa-eyebrow">{t.countriesEyebrow}</p>
+    <h2 class="sa-h2">{t.countriesTitle}</h2>
+    <div class="sa-grid sa-grid--3">
+      {t.countries.map((c) => (
+        <article class="sa-card">
+          <span class="sa-card-tag">{c.tag}</span>
+          <h3 class="sa-card-title">{c.name}</h3>
+          <p class="sa-card-body">{c.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sa-section">
+  <div class="sa-container">
+    <p class="sa-eyebrow">{t.levelsEyebrow}</p>
+    <h2 class="sa-h2">{t.levelsTitle}</h2>
+    <div class="sa-grid sa-grid--4">
+      {t.levels.map(([name, body], i) => (
+        <article class="sa-card">
+          <span class="sa-card-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="sa-card-title">{name}</h3>
+          <p class="sa-card-body">{body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sa-section">
+  <div class="sa-container">
+    <p class="sa-eyebrow">{t.stepsEyebrow}</p>
+    <h2 class="sa-h2">{t.stepsTitle}</h2>
+    <div class="sa-grid sa-grid--3">
+      {t.steps.map(([name, body], i) => (
+        <article class="sa-card">
+          <span class="sa-card-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="sa-card-title">{name}</h3>
+          <p class="sa-card-body">{body}</p>
+        </article>
+      ))}
+    </div>
+    <p class="sa-fee">{t.feeNote}</p>
+  </div>
+</section>
+
+<section class="sa-section" id="sa-read">
+  <div class="sa-container">
+    <p class="sa-eyebrow">{t.readEyebrow}</p>
+    <h2 class="sa-h2">{t.readTitle}</h2>
+    <div class="sa-reads">
+      {reads.map((r) => (
+        <a class="sa-read" href={`/news/${r.slug}`}>
+          <span>{en ? r.en : r.vi}</span>
+          <span class="sa-read-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="sa-section sa-cta">
+  <div class="sa-container sa-cta-inner">
+    <h2 class="sa-h2">{t.ctaTitle}</h2>
+    <p class="sa-lead">{t.ctaBody}</p>
+    <a href={p('/apply')} class="sa-btn sa-btn--primary">{t.ctaMain}</a>
+  </div>
+</section>
+
+<style>
+  .sa-hero {
+    position: relative; overflow: clip;
+    min-height: 78vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: clamp(7rem, 9vw, 11rem) 2rem clamp(3rem, 5vw, 5rem);
+  }
+  .sa-beam {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 1100px; height: 760px; max-width: 130vw; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%,
+      rgba(255,119,58,0.34) 0%, rgba(229,81,15,0.22) 28%, rgba(229,81,15,0.08) 56%, transparent 78%);
+  }
+  .sa-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; max-width: 62rem; }
+  .sa-badge {
+    display: inline-flex; align-items: center;
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #ffb59c; background: rgba(229,81,15,0.12); border: 1px solid rgba(229,81,15,0.35); border-radius: 999px;
+    padding: 0.55rem 1.3rem; margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+  }
+  .sa-title.cs-header { font-family: 'Inter', sans-serif; font-weight: 500; line-height: 0.9; letter-spacing: -0.045em; }
+  .sa-title .cs-line { display: flex; align-items: center; justify-content: center; gap: 1.5rem; }
+  .sa-title .cs-line-1 { font-size: clamp(4rem, 13vw, 12rem); letter-spacing: -0.085em; line-height: 0.9; white-space: nowrap; }
+  .sa-title .cs-text-white { color: #ffffff; }
+  .sa-lead {
+    margin: clamp(1.6rem, 3vw, 2.4rem) auto 0; max-width: 46ch;
+    font-family: 'Inter', sans-serif; font-weight: 300; font-size: clamp(0.98rem, 1.15vw, 1.12rem); line-height: 1.65; color: rgba(255,255,255,0.72);
+  }
+  .sa-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
+  .sa-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-headline); font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    color: #fff; background: transparent; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 0.9rem 1.8rem;
+    transition: background .25s ease, border-color .25s ease;
+  }
+  .sa-btn:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+  .sa-btn--primary { background: var(--accent, #E5510F); border-color: transparent; }
+  .sa-btn--primary:hover { background: var(--accent-2, #FF7E34); border-color: transparent; }
+
+  .sa-section { position: relative; padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .sa-container { width: calc(100% - 4rem); max-width: 80rem; margin-inline: auto; }
+  .sa-eyebrow {
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-2, #FF7E34); margin: 0 0 0.9rem; max-width: none;
+  }
+  .sa-h2 {
+    font-family: 'Inter', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; line-height: 1.24;
+    font-size: clamp(2rem, 4.2vw, 3.6rem); color: #fff; margin: 0 0 clamp(2rem, 3.5vw, 3rem);
+  }
+  .sa-grid { display: grid; gap: clamp(1rem, 1.8vw, 1.5rem); }
+  .sa-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .sa-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* Card KÍNH CHUẨN (CLAUDE.md mục B) */
+  .sa-card {
+    position: relative; isolation: isolate;
+    padding: clamp(1.5rem, 2.2vw, 2rem); border-radius: 20px; border: 1px solid transparent;
+    background: linear-gradient(165deg, rgba(80,52,42,.40), rgba(34,20,15,.46) 34%, rgba(17,10,7,.50) 72%, rgba(30,16,12,.47));
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,.6), 0 0 70px rgba(255,84,24,.12), inset 0 1px 1px rgba(255,255,255,.16);
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .sa-card::before {
+    content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.06) 42%, rgba(255,255,255,.02));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .sa-card-tag, .sa-card-num {
+    font-family: 'Inter', sans-serif; font-weight: 500; color: var(--accent-2, #FF7E34);
+    font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1;
+  }
+  .sa-card-title {
+    font-family: var(--font-headline); font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em;
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem); color: #fff; margin: 0.4rem 0 0; line-height: 1.24;
+  }
+  .sa-card-body { margin: 0; max-width: none; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.68); }
+  .sa-fee {
+    margin: clamp(1.8rem, 3vw, 2.4rem) 0 0; max-width: none;
+    font-family: 'Inter', sans-serif; font-size: 1.05rem; color: #fff;
+    padding-left: 1rem; border-left: 3px solid var(--accent, #E5510F);
+  }
+
+  .sa-reads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+  .sa-read {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.2rem 1.5rem; border-radius: 999px; text-decoration: none;
+    border: 1px solid rgba(255,122,64,.30); color: #fff; font-size: 1rem;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .sa-read:hover { border-color: rgba(255,122,64,.7); background: rgba(229,81,15,.08); }
+  .sa-read-arrow { color: var(--accent-2, #FF7E34); }
+
+  .sa-cta { text-align: center; }
+  .sa-cta-inner { display: flex; flex-direction: column; align-items: center; }
+  .sa-cta .sa-lead { margin-top: 0; margin-bottom: 2rem; }
+  .sa-cta .sa-h2 { margin-bottom: 1rem; }
+
+  @media (max-width: 991px) {
+    .sa-grid--3, .sa-grid--4 { grid-template-columns: repeat(2, 1fr); }
+    .sa-container { width: calc(100% - 3rem); }
+  }
+  @media (max-width: 600px) {
+    .sa-title .cs-line-1 { font-size: clamp(3.5rem, 19vw, 5rem) !important; letter-spacing: -0.06em !important; }
+    .sa-grid--3, .sa-grid--4, .sa-reads { grid-template-columns: 1fr; }
+  }
+</style>
