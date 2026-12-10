@@ -1,6 +1,7 @@
 ---
 // Du học UK — trang chi tiết (1 hạng mục của Du học). Bố cục HỆT trang J-1 USA.
 import PageLayout from '@ui/layouts/PageLayout.astro';
+import SchoolDirectory from '../../components/SchoolDirectory.astro';
 
 const stats = [{"num": "3", "label": "Năm học cử nhân phổ biến ở Anh (England)"}, {"num": "1", "label": "Năm cho nhiều chương trình thạc sĩ"}, {"num": "18", "label": "Tháng Graduate Route với hồ sơ nộp từ 1/1/2027"}, {"num": "UCAS", "label": "Hệ thống nộp hồ sơ cử nhân, tối đa 5 lựa chọn"}];
 
@@ -104,6 +105,9 @@ const benefits = [
       </div>
     </div>
   </section>
+
+  <!-- ===== SCHOOLS — trường tham khảo ===== -->
+  <SchoolDirectory lang="vi" countries={["uk"]} />
 
   <!-- ===== ROADMAP — lộ trình (timeline vẽ, không card) ===== -->
   <section class="pr-sec pr-sec--beam rm-sec" id="how">
