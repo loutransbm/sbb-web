@@ -1,6 +1,7 @@
 ---
 // Du học — trang chương trình, bố cục HỆT Global Internship (hero, card điểm đến, FAQ, CTA, form).
 import PageLayout from '@ui/layouts/PageLayout.astro';
+import SchoolDirectory from '../../components/SchoolDirectory.astro';
 
 const destinations = [
   { title: 'STUDY IN THE UK', tag: 'Anh', img: '/images/du-hoc/uk.webp', href: '/programs/du-hoc-uk', open: true },
@@ -67,6 +68,9 @@ const destinations = [
       </div>
     </div>
   </section>
+
+  <!-- ===== SCHOOLS — trường tham khảo ===== -->
+  <SchoolDirectory lang="vi" />
 
   <!-- ===== FAQ (bê từ trang chủ, nội dung riêng Global Internship) ===== -->
   <section class="faq-section" id="faq">

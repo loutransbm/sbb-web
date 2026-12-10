@@ -1,6 +1,7 @@
 ---
 // Du học USA — trang chi tiết (1 hạng mục của Du học). Bố cục HỆT trang J-1 USA.
 import PageLayout from '@ui/layouts/PageLayout.astro';
+import SchoolDirectory from '../../components/SchoolDirectory.astro';
 
 const stats = [{"num": "4", "label": "Năm học cử nhân phổ biến"}, {"num": "F-1", "label": "Visa du học, giấy I-20 do trường cấp"}, {"num": "20", "label": "Giờ mỗi tuần làm trong trường khi đang kỳ học"}, {"num": "12", "label": "Tháng OPT, ngành STEM xin thêm 24 tháng"}];
 
@@ -104,6 +105,9 @@ const benefits = [
       </div>
     </div>
   </section>
+
+  <!-- ===== SCHOOLS — trường tham khảo ===== -->
+  <SchoolDirectory lang="vi" countries={["us"]} />
 
   <!-- ===== ROADMAP — lộ trình (timeline vẽ, không card) ===== -->
   <section class="pr-sec pr-sec--beam rm-sec" id="how">

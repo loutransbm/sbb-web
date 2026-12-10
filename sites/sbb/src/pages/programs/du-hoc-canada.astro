@@ -1,6 +1,7 @@
 ---
 // Du học CANADA — trang chi tiết (1 hạng mục của Du học). Bố cục HỆT trang J-1 USA.
 import PageLayout from '@ui/layouts/PageLayout.astro';
+import SchoolDirectory from '../../components/SchoolDirectory.astro';
 
 const stats = [{"num": "23.448", "label": "CAD sinh hoạt phí tối thiểu phải chứng minh (1 người, ngoài Quebec, từ 1/9/2026)"}, {"num": "150", "label": "CAD phí xin giấy phép du học"}, {"num": "85", "label": "CAD phí sinh trắc học"}, {"num": "6", "label": "Tháng trở xuống: khóa ngắn không cần giấy phép du học"}];
 
@@ -104,6 +105,9 @@ const benefits = [
       </div>
     </div>
   </section>
+
+  <!-- ===== SCHOOLS — trường tham khảo ===== -->
+  <SchoolDirectory lang="vi" countries={["ca"]} />
 
   <!-- ===== ROADMAP — lộ trình (timeline vẽ, không card) ===== -->
   <section class="pr-sec pr-sec--beam rm-sec" id="how">

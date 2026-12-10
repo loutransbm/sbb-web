@@ -1,0 +1,144 @@
+---
+// Danh sách trường tham khảo (nguồn: sheet "SBB Partner Institutions 2026-2027" của Lou).
+// GHI RÕ là trường tham khảo, KHÔNG gọi là đối tác của SBB.
+import schools from '../data/schools.json';
+
+interface Props { lang?: 'vi' | 'en'; countries?: string[]; }
+const { lang = 'vi', countries } = Astro.props;
+const vi = lang === 'vi';
+
+type School = { n: string; c: string; l: string; city: string; r: string };
+const all = (schools as School[]).filter((s) => !countries || countries.includes(s.c));
+
+const COUNTRY: Record<string, [string, string]> = {
+  us: ['Mỹ', 'USA'], ca: ['Canada', 'Canada'], au: ['Úc', 'Australia'], nz: ['New Zealand', 'New Zealand'],
+  sg: ['Singapore', 'Singapore'], my: ['Malaysia', 'Malaysia'], nl: ['Hà Lan', 'Netherlands'],
+};
+const LEVEL: Record<string, [string, string]> = {
+  university: ['Đại học', 'University'], college: ['Cao đẳng', 'College'],
+  school: ['Trung học', 'High school'], english: ['Tiếng Anh', 'English school'],
+};
+const t = (m: Record<string, [string, string]>, k: string) => (m[k] ? m[k][vi ? 0 : 1] : k);
+
+const countryKeys = Object.keys(COUNTRY).filter((k) => all.some((s) => s.c === k));
+const levelKeys = Object.keys(LEVEL).filter((k) => all.some((s) => s.l === k));
+const multi = countryKeys.length > 1;
+---
+<section class="sd-sec" id="schools">
+  <div class="sd-wrap">
+    <div class="sd-head">
+      <div class="cs-header"><div class="cs-line cs-line-1"><span class="cs-text-white">SCHOOLS</span></div></div>
+      <p class="sd-desc">
+        {vi
+          ? `Danh sách ${all.length} trường tham khảo, cập nhật 12/2026. Đây là các trường để học viên tham khảo khi chọn hướng học, không phải danh sách đối tác của SBB. Học phí, điều kiện đầu vào và học bổng thay đổi theo từng năm, vui lòng kiểm tra trên trang chính thức của trường hoặc hỏi SBB khi tư vấn.`
+          : `${all.length} reference schools, updated December 2026. This list is for students to explore options; it is not a list of SBB partners. Tuition, entry requirements and scholarships change every year, so check each school's official website or ask SBB during your consultation.`}
+      </p>
+    </div>
+
+    <div class="sd-controls">
+      <label class="sd-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" class="sd-q" placeholder={vi ? 'Tìm tên trường, thành phố, bang...' : 'Search school, city, state...'} aria-label={vi ? 'Tìm trường' : 'Search schools'} />
+      </label>
+      {multi && (
+        <div class="sd-chips" data-group="c">
+          <button type="button" class="sd-chip is-active" data-v="">{vi ? 'Tất cả' : 'All'}</button>
+          {countryKeys.map((k) => <button type="button" class="sd-chip" data-v={k}>{t(COUNTRY, k)}</button>)}
+        </div>
+      )}
+      <div class="sd-chips" data-group="l">
+        <button type="button" class="sd-chip is-active" data-v="">{vi ? 'Mọi bậc' : 'All levels'}</button>
+        {levelKeys.map((k) => <button type="button" class="sd-chip" data-v={k}>{t(LEVEL, k)}</button>)}
+      </div>
+    </div>
+
+    <p class="sd-count" aria-live="polite"></p>
+    <ul class="sd-grid">
+      {all.map((s) => (
+        <li class="sd-item" data-c={s.c} data-l={s.l} data-s={`${s.n} ${s.city} ${s.r}`.toLowerCase()}>
+          <span class="sd-tag">{t(LEVEL, s.l)}{multi ? ` · ${t(COUNTRY, s.c)}` : ''}</span>
+          <h3 class="sd-name">{s.n}</h3>
+          <p class="sd-loc">{[s.city, s.r].filter(Boolean).join(', ')}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="sd-empty" hidden>{vi ? 'Không tìm thấy trường phù hợp.' : 'No matching schools.'}</p>
+    <div class="sd-more-wrap"><button type="button" class="sd-more">{vi ? 'Xem thêm' : 'Show more'}</button></div>
+  </div>
+</section>
+
+<script define:vars={{ vi }}>
+  document.querySelectorAll('.sd-sec').forEach((root) => {
+    const items = [...root.querySelectorAll('.sd-item')];
+    const q = root.querySelector('.sd-q');
+    const more = root.querySelector('.sd-more');
+    const count = root.querySelector('.sd-count');
+    const empty = root.querySelector('.sd-empty');
+    const STEP = 24;
+    const state = { c: '', l: '', q: '', shown: STEP };
+    const render = () => {
+      const words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0, visible = 0;
+      for (const el of items) {
+        const ok = (!state.c || el.dataset.c === state.c) && (!state.l || el.dataset.l === state.l) &&
+          words.every((w) => el.dataset.s.includes(w));
+        if (ok) n++;
+        const show = ok && n <= state.shown;
+        el.hidden = !show;
+        if (show) visible++;
+      }
+      count.textContent = vi ? `${n} trường` : `${n} schools`;
+      empty.hidden = n > 0;
+      more.parentElement.hidden = n <= state.shown;
+    };
+    root.querySelectorAll('.sd-chips').forEach((g) => {
+      g.addEventListener('click', (e) => {
+        const b = e.target.closest('.sd-chip');
+        if (!b) return;
+        g.querySelectorAll('.sd-chip').forEach((x) => x.classList.toggle('is-active', x === b));
+        state[g.dataset.group] = b.dataset.v;
+        state.shown = STEP;
+        render();
+      });
+    });
+    q.addEventListener('input', () => { state.q = q.value; state.shown = STEP; render(); });
+    more.addEventListener('click', () => { state.shown += STEP * 2; render(); });
+    render();
+  });
+</script>
+
+<style>
+  .sd-sec { position: relative; padding-block: clamp(3.5rem, 7vw, 7rem); margin-top: -1px; }
+  .sd-wrap { width: calc(100% - 4rem); max-width: 120rem; margin-inline: auto; position: relative; z-index: 2; }
+  .sd-head .cs-header { font-family: 'Inter', sans-serif; font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; }
+  .sd-head .cs-line { display: flex; align-items: center; }
+  .sd-head .cs-line-1 { font-size: clamp(8.5rem, 12vw, 11rem); letter-spacing: -0.085em; line-height: 0.95; white-space: nowrap; color: #fff; }
+  @media (max-width: 768px) { .sd-wrap { width: calc(100% - 1rem); } }
+  .sd-head { margin-bottom: clamp(2.2rem, 4vw, 3.4rem); }
+  .sd-desc { margin: clamp(1rem, 1.6vw, 1.6rem) 0 0; max-width: 46rem; font-family: var(--font-body); font-size: clamp(0.96rem, 1.05vw, 1.08rem); color: rgba(255,255,255,0.62); line-height: 1.6; }
+  .sd-controls { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem; }
+  .sd-search { display: flex; align-items: center; gap: 0.7rem; max-width: 34rem; padding: 0.85rem 1.2rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.6); }
+  .sd-search:focus-within { border-color: rgba(229,81,15,0.7); }
+  .sd-q { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font-family: 'Inter', sans-serif; font-size: 1rem; }
+  .sd-q::placeholder { color: rgba(255,255,255,0.45); }
+  .sd-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sd-chip { padding: 0.5rem 1.05rem; border-radius: 100px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.78); font-size: 0.9rem; cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
+  .sd-chip:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
+  .sd-chip.is-active { border-color: transparent; color: #fff; background: linear-gradient(135deg, #D84A10, #681E02); box-shadow: 0 0 22px rgba(229,81,15,0.35); }
+  .sd-count { margin: 0 0 1rem; font-family: 'Inter', sans-serif; font-size: 0.88rem; color: rgba(255,255,255,0.5); }
+  .sd-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: clamp(0.7rem, 1vw, 1rem); }
+  .sd-item { position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 1.15rem 1.3rem 1.25rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.09);
+    background: radial-gradient(130% 120% at 0% 100%, rgba(229,81,15,0.20) 0%, rgba(173,52,10,0.08) 38%, transparent 70%), rgba(255,255,255,0.03);
+    transition: border-color .3s ease, transform .3s ease; }
+  .sd-item[hidden] { display: none; }
+  .sd-item:hover { border-color: rgba(229,81,15,0.5); transform: translateY(-2px); }
+  .sd-tag { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FF7E34; }
+  .sd-name { margin: 0; font-family: var(--font-headline); font-weight: 600; font-size: 1.04rem; line-height: 1.3; color: #fff; text-transform: none; letter-spacing: 0; }
+  .sd-loc { margin: 0; max-width: none; font-family: 'Inter', sans-serif; font-size: 0.86rem; line-height: 1.45; color: rgba(255,255,255,0.55); }
+  .sd-empty { color: rgba(255,255,255,0.6); }
+  .sd-more-wrap { display: flex; justify-content: center; margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+  .sd-more-wrap[hidden] { display: none; }
+  .sd-more { padding: 0.85rem 2rem; border-radius: 100px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff; font-family: 'Inter', sans-serif; font-size: 0.95rem; cursor: pointer; transition: border-color .25s, background .25s; }
+  .sd-more:hover { border-color: #E5510F; background: rgba(229,81,15,0.12); }
+  @media (max-width: 560px) { .sd-grid { grid-template-columns: 1fr; } }
+</style>
