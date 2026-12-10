@@ -269,8 +269,19 @@ import HomeNews from '../../components/HomeNews.astro';
           </div>
         </a>
         
-        <a class="service-card s-pos-2" href="/programs/office-tour">
+        <a class="service-card s-pos-5" href="/programs/du-hoc">
           <div class="s-card-number">02</div>
+          <div class="s-card-icon-wrapper">
+            <img loading="lazy" decoding="async" src="/study-3d-nobg.webp" alt="Study Abroad 3D" class="s-icon-image" />
+          </div>
+          <div class="s-card-content">
+            <h3 class="s-card-title">STUDY ABROAD</h3>
+            <p class="s-card-desc">Study in the UK, Canada or the US, from high school to master’s. SBB guides you from choosing a school to your visa.</p>
+          </div>
+        </a>
+
+        <a class="service-card s-pos-2" href="/programs/office-tour">
+          <div class="s-card-number">03</div>
           <div class="s-card-icon-wrapper">
             <img loading="lazy" decoding="async" src="/plane-3d-nobg.png" alt="Office Tour 3D Plane" class="s-icon-image" />
           </div>
@@ -283,7 +294,7 @@ import HomeNews from '../../components/HomeNews.astro';
 
         <div class="services-row services-row--bottom">
         <a class="service-card s-pos-3" href="/learn">
-          <div class="s-card-number">03</div>
+          <div class="s-card-number">04</div>
           <div class="s-card-icon-wrapper">
             <img loading="lazy" decoding="async" src="/grp-3d-globe-nobg.png" alt="GRP Foundation 3D" class="s-icon-image" />
           </div>
@@ -294,7 +305,7 @@ import HomeNews from '../../components/HomeNews.astro';
         </a>
 
         <a class="service-card s-pos-4" href="/programs/career-training">
-          <div class="s-card-number">04</div>
+          <div class="s-card-number">05</div>
           <div class="s-card-icon-wrapper">
             <img loading="lazy" decoding="async" src="/career-3d-nobg-v2.png" alt="Career Training 3D" class="s-icon-image" />
           </div>
@@ -310,6 +321,7 @@ import HomeNews from '../../components/HomeNews.astro';
         <span class="services-dot" data-i="1"></span>
         <span class="services-dot" data-i="2"></span>
         <span class="services-dot" data-i="3"></span>
+        <span class="services-dot" data-i="4"></span>
       </div>
     </div>
     <div class="cs-seam-bridge"></div>
@@ -3196,6 +3208,12 @@ import HomeNews from '../../components/HomeNews.astro';
   /* Card 4 (Climbing Man): Needs drastic reduction to look balanced */
   .s-pos-4 .s-icon-image {
     width: 10.8rem;
+  }
+
+  /* Card Study Abroad (mũ tốt nghiệp 3D) */
+  .s-pos-5 .s-icon-image {
+    width: 12.5rem;
+    margin-top: -1.5rem;
   }
 
 
