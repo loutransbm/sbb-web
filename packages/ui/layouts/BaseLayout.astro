@@ -246,7 +246,11 @@ const orgSchema = {
     })();
   </script>
   <!-- Dừng animation lặp vô hạn (marquee logo, icon bay) khi section ra khỏi màn hình -> đỡ tốn GPU/CPU, cuộn mượt hơn -->
-  <style is:global>.anim-off, .anim-off * { animation-play-state: paused !important; }</style>
+  <style is:global>
+    .anim-off, .anim-off * { animation-play-state: paused !important; }
+    /* Card đã có nền gradient riêng -> blur nền phía sau KHÔNG nhìn thấy (đã so ảnh), nhưng bắt GPU làm lại mỗi khung hình khi cuộn -> giật. Tắt. */
+    html body .cs-card, html body .tm-body, html body .faq-item, html body .service-card { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  </style>
   <script is:inline>
     (function () {
       if (!('IntersectionObserver' in window)) return;
