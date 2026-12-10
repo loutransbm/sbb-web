@@ -61,7 +61,7 @@ const multi = countryKeys.length > 1;
     </div>
     <ul class="sd-list">
       {all.map((s) => {
-        const href = s.u || `https://www.google.com/search?q=${encodeURIComponent(`${s.n} ${s.city} ${t(COUNTRY, s.c)} official website`)}`;
+        const href = s.u || `https://www.google.com/search?q=${encodeURIComponent(`${s.n} ${s.city} ${COUNTRY[s.c]?.[1] ?? ""} official website`)}`;
         const inner = (
           <Fragment>
             <span class="sd-num"></span>
