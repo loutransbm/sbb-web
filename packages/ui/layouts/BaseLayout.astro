@@ -245,6 +245,17 @@ const orgSchema = {
       targets.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
     })();
   </script>
+  <!-- Dừng animation lặp vô hạn (marquee logo, icon bay) khi section ra khỏi màn hình -> đỡ tốn GPU/CPU, cuộn mượt hơn -->
+  <style is:global>.anim-off, .anim-off * { animation-play-state: paused !important; }</style>
+  <script is:inline>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); });
+      }, { rootMargin: '200px 0px' });
+      document.querySelectorAll('.partner-marquee-section, .marquee-wrapper, #services').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
 
