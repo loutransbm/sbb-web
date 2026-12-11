@@ -668,6 +668,14 @@ const openCount = jobs.length;
       var d = new FormData(form);
       var job = d.get('job') || '';
       if (APPLY_FORM_URL) { window.open(APPLY_FORM_URL, '_blank', 'noopener'); closeModal(); return; }
+      if (window.sbbSendLead) {
+        var btn = form.querySelector('[type="submit"]'); if (btn) btn.disabled = true;
+        window.sbbSendLead({ form: 'apply-job', job: job, company: d.get('company') || '', name: d.get('name') || '', email: d.get('email') || '', phone: d.get('phone') || '', cv: d.get('cv') || '', note: d.get('note') || '' })
+          .then(function () { form.reset(); closeModal(); alert(document.documentElement.lang === 'en' ? 'Thank you! SBB has received your application and will contact you soon.' : 'Cảm ơn bạn! SBB đã nhận hồ sơ ứng tuyển và sẽ liên hệ lại sớm.'); })
+          .catch(function () { alert(document.documentElement.lang === 'en' ? 'Could not send. Please try again, or call/Zalo +84 96 789 57 56.' : 'Chưa gửi được. Bạn thử lại, hoặc gọi/Zalo 096 789 57 56 nhé.'); })
+          .finally(function () { if (btn) btn.disabled = false; });
+        return;
+      }
       var subject = 'Application: ' + job;
       var body = [
         'Position: ' + job,

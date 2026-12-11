@@ -260,6 +260,59 @@ const orgSchema = {
       document.querySelectorAll('.partner-marquee-section, .marquee-wrapper, #services').forEach(function (el) { io.observe(el); });
     })();
   </script>
+  <!-- Form đăng ký (action="#"): gửi về Google Sheet "SBB - Đăng ký từ website" + email báo (Apps Script). Site tĩnh không nhận POST, trước đây bấm Gửi bị lỗi 405. -->
+  <script is:inline>
+    (function () {
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbydPsHuMPRP0gTMwiOFMxWR0xxQonuFziEn0O6N5V8LL72Gy2pV_G3DWcaw1sDpHoEC/exec';
+      window.SBB_LEAD_ENDPOINT = ENDPOINT;
+      var en = document.documentElement.lang === 'en';
+      var T = en
+        ? { sending: 'Sending...', ok: 'Thank you! SBB has received your details and will contact you soon.', err: 'Could not send. Please try again, or call/Zalo +84 96 789 57 56.' }
+        : { sending: 'Đang gửi...', ok: 'Cảm ơn bạn! SBB đã nhận thông tin và sẽ liên hệ lại sớm.', err: 'Chưa gửi được. Bạn thử lại, hoặc gọi/Zalo 096 789 57 56 nhé.' };
+      window.sbbSendLead = function (data) {
+        var p = new URLSearchParams();
+        Object.keys(data).forEach(function (k) { if (data[k] != null && data[k] !== '') p.append(k, String(data[k])); });
+        p.append('page', location.href);
+        return fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: p });
+      };
+      function collect(form) {
+        var d = {}, fd = new FormData(form);
+        fd.forEach(function (v, k) { if (typeof v === 'string') d[k] = d[k] ? d[k] + ', ' + v : v; });
+        if (d.contact) { if (/@/.test(d.contact)) d.email = d.email || d.contact; else d.phone = d.phone || d.contact; delete d.contact; }
+        if (d.interest) { d.program = d.program ? d.program + ', ' + d.interest : d.interest; delete d.interest; }
+        if (d.message) { d.note = d.note ? d.note + '\n' + d.message : d.message; delete d.message; }
+        var sec = form.closest('section');
+        d.form = (sec && sec.id) || form.className || 'form';
+        return d;
+      }
+      function msg(form, text, ok) {
+        var el = form.parentNode.querySelector('.sbb-lead-msg');
+        if (!el) { el = document.createElement('p'); el.className = 'sbb-lead-msg'; el.setAttribute('role', 'status'); form.parentNode.insertBefore(el, form.nextSibling); }
+        el.textContent = text;
+        el.style.cssText = 'margin:1.25rem 0 0;padding:1rem 1.25rem;border-radius:14px;font-size:1rem;line-height:1.5;max-width:none;'
+          + (ok ? 'background:rgba(229,81,15,.14);border:1px solid rgba(229,81,15,.55);color:inherit;' : 'background:rgba(255,60,60,.12);border:1px solid rgba(255,90,90,.5);color:inherit;');
+      }
+      document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form || form.tagName !== 'FORM' || form.getAttribute('action') !== '#') return;
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        var btn = form.querySelector('[type="submit"]'), label = btn && (btn.querySelector('.lf-submit-label') || btn), old = label && label.textContent;
+        if (btn) btn.disabled = true;
+        if (label) label.textContent = T.sending;
+        window.sbbSendLead(collect(form)).then(function () {
+          form.reset();
+          form.style.display = 'none';
+          msg(form, T.ok, true);
+        }).catch(function () {
+          msg(form, T.err, false);
+        }).finally(function () {
+          if (btn) btn.disabled = false;
+          if (label) label.textContent = old;
+        });
+      }, true);
+    })();
+  </script>
 </body>
 </html>
 
