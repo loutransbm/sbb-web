@@ -37,6 +37,24 @@ const ICONS = [
 
 const wordsOf = (s: string) => (s.match(/[^\s]+/g) || []).length;
 
+// Bản EN: tên vùng năng lực, tên nước, khóa sắp ra mắt bằng tiếng Anh
+const ZONE_EN: Record<number, string> = {
+  1: 'Global mindset and reflection',
+  2: 'Intercultural and social-emotional skills',
+  3: 'Communication and functional language',
+  4: 'Studying and working in international settings',
+  5: 'Independent living and responsible action abroad',
+};
+const COUNTRY_EN: Record<string, string> = {
+  my: 'United States', uc: 'Australia', anh: 'United Kingdom', canada: 'Canada', newzealand: 'New Zealand', singapore: 'Singapore',
+};
+const UPCOMING_EN: Record<string, { title: string; tagline: string }> = {
+  'tieng-anh': { title: 'Functional English', tagline: 'English you can use straight away at work and in daily life abroad.' },
+  'ky-nang-nghe': { title: 'International Career Skills', tagline: 'Professional conduct and work skills to international service standards.' },
+  'ho-so-visa': { title: 'Applications & Visa', tagline: 'Work through your documents and visa interview step by step, without the stress.' },
+};
+const upcomingEn = upcomingCourses.map((c) => ({ ...c, ...(UPCOMING_EN[c.slug] || {}) }));
+
 // ===== LỚP 1 — 15 bài trụ =====
 const cards = lessons.map((l, i) => {
   const body = l.body || '';
@@ -47,6 +65,8 @@ const cards = lessons.map((l, i) => {
   if (hasQuiz) meta.push('Self-check');
   return {
     ...l.data,
+    title: l.data.subtitle || l.data.title,
+    zoneTitle: ZONE_EN[l.data.zone] || l.data.zoneTitle,
     level: 1,
     slug: slugOf(l.data.module),
     href: `/learn/grp/${slugOf(l.data.module)}`,
@@ -69,14 +89,14 @@ const countryCards = countriesRaw.map((c) => {
     level: 2,
     href: `/learn/grp/nuoc/${c.data.code}`,
     cover: COUNTRY_COVERS[c.data.code] || '#cdb8e0',
-    title: `${c.data.name}${c.data.enName ? ` (${c.data.enName})` : ''}`,
+    title: COUNTRY_EN[c.data.code] || c.data.enName || c.data.name,
     meta: [`${parts} sections`, `${mins} min`, 'Covers 5 zones'],
   };
 });
 
 // Vùng năng lực (Category)
 const zoneMap = new Map<number, string>();
-for (const l of lessons) if (!zoneMap.has(l.data.zone)) zoneMap.set(l.data.zone, l.data.zoneTitle);
+for (const l of lessons) if (!zoneMap.has(l.data.zone)) zoneMap.set(l.data.zone, ZONE_EN[l.data.zone] || l.data.zoneTitle);
 const zones = Array.from(zoneMap, ([id, title]) => ({ id, title }));
 
 // Chương trình (Product)
@@ -118,7 +138,7 @@ const programs = [
           <div class="ac-progress__bar"><span class="ac-progress__fill" id="acProgFill"></span></div>
           <button type="button" class="ac-progress__reset" id="acProgReset" hidden>Reset progress</button>
         </div>
-        <AuthBar theme="dark" />
+        <AuthBar theme="dark" lang="en" />
         <p class="ac-rail__head">Filters</p>
 
         <details class="ac-group" open>
@@ -210,7 +230,7 @@ const programs = [
             </a>
           ))}
           {countryCards.map((c) => (
-            <a href={c.href} class="cc cc--country" data-product="grp" data-level="2" data-zone="" data-title={`${c.title} ${c.subtitle} đào sâu theo nước ${c.name} ${c.enName}`.toLowerCase()}>
+            <a href={c.href} class="cc cc--country" data-product="grp" data-level="2" data-zone="" data-title={`${c.title} ${c.subtitle} deep dive ${c.name} ${c.enName}`.toLowerCase()}>
               <div class="cc__cover" style={`background:${c.cover}`}>
                 <img class="cc__flag" src={`/flags/${c.code}.svg`} alt={`${c.name} flag`} width="120" height="90" loading="lazy" decoding="async" />
               </div>
@@ -238,7 +258,7 @@ const programs = [
         <p class="up-row__sub">Courses currently in development, opening over time. Not yet available to view.</p>
       </div>
       <div class="up-row__grid">
-        {upcomingCourses.map((c) => (
+        {upcomingEn.map((c) => (
           <div class="upc upc--soon" aria-disabled="true">
             <div class="upc__cover" style={`background:${c.cover}`}>
               <svg class="upc__icon" viewBox="0 0 64 64" fill="none" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={c.icon}></svg>

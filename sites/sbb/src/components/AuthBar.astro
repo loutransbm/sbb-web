@@ -1,27 +1,28 @@
 ---
 // Thanh đăng nhập magic-link + khởi tạo đồng bộ tiến độ.
 // Tự ẩn nếu chưa cấu hình Supabase (web vẫn chạy bằng localStorage).
-interface Props { theme?: 'dark' | 'light'; }
-const { theme = 'dark' } = Astro.props;
+interface Props { theme?: 'dark' | 'light'; lang?: 'vi' | 'en'; }
+const { theme = 'dark', lang = 'vi' } = Astro.props;
+const en = lang === 'en';
 ---
-<div class:list={["authbar", `authbar--${theme}`]} id="authBar" hidden>
+<div class:list={["authbar", `authbar--${theme}`]} id="authBar" data-lang={lang} hidden>
   <form class="authbar__form" id="authForm">
     <span class="authbar__hint">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7"/><path d="M4 7l8 6 8-6"/><rect x="4" y="5" width="16" height="14" rx="2"/></svg>
-      Đăng nhập để lưu tiến độ trên mọi thiết bị
+      {en ? 'Sign in to save your progress on every device' : 'Đăng nhập để lưu tiến độ trên mọi thiết bị'}
     </span>
     <div class="authbar__row">
-      <input type="email" id="authEmail" placeholder="Email của bạn" required autocomplete="email" />
-      <button type="submit" id="authSubmit">Gửi link</button>
+      <input type="email" id="authEmail" placeholder={en ? 'Your email' : 'Email của bạn'} required autocomplete="email" />
+      <button type="submit" id="authSubmit">{en ? 'Send link' : 'Gửi link'}</button>
     </div>
     <p class="authbar__msg" id="authMsg" role="status" aria-live="polite" hidden></p>
   </form>
   <div class="authbar__signed" id="authSigned" hidden>
     <span class="authbar__who">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      <span><b id="authWho"></b> · tiến độ đang đồng bộ</span>
+      <span><b id="authWho"></b> · {en ? 'progress is syncing' : 'tiến độ đang đồng bộ'}</span>
     </span>
-    <button type="button" id="authSignout">Đăng xuất</button>
+    <button type="button" id="authSignout">{en ? 'Sign out' : 'Đăng xuất'}</button>
   </div>
 </div>
 
@@ -83,6 +84,7 @@ const { theme = 'dark' } = Astro.props;
     if (!bar) return;
     if (!isSupabaseConfigured()) { bar.hidden = true; return; }  // chưa cấu hình -> ẩn hẳn
     bar.hidden = false;
+    const EN = bar.dataset.lang === 'en';
 
     const form = document.getElementById('authForm') as HTMLFormElement | null;
     const signed = document.getElementById('authSigned');
@@ -91,7 +93,7 @@ const { theme = 'dark' } = Astro.props;
     const emailInput = document.getElementById('authEmail') as HTMLInputElement | null;
 
     onAuthChange((u) => {
-      if (u) { if (form) form.hidden = true; if (signed) signed.hidden = false; if (who) who.textContent = u.email || 'bạn'; }
+      if (u) { if (form) form.hidden = true; if (signed) signed.hidden = false; if (who) who.textContent = u.email || (EN ? 'you' : 'bạn'); }
       else { if (form) form.hidden = false; if (signed) signed.hidden = true; }
     });
 
@@ -99,9 +101,9 @@ const { theme = 'dark' } = Astro.props;
       e.preventDefault();
       const email = (emailInput?.value || '').trim();
       if (!email) return;
-      if (msg) { msg.hidden = false; msg.textContent = 'Đang gửi link...'; }
+      if (msg) { msg.hidden = false; msg.textContent = EN ? 'Sending link...' : 'Đang gửi link...'; }
       const { error } = await signInWithEmail(email);
-      if (msg) msg.textContent = error ? ('Lỗi: ' + error) : 'Đã gửi link đăng nhập tới email của bạn. Mở email và bấm vào link để vào.';
+      if (msg) msg.textContent = error ? ((EN ? 'Error: ' : 'Lỗi: ') + error) : (EN ? 'We sent a sign-in link to your email. Open it and click the link to sign in.' : 'Đã gửi link đăng nhập tới email của bạn. Mở email và bấm vào link để vào.');
     });
     document.getElementById('authSignout')?.addEventListener('click', () => signOut());
 
