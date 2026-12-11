@@ -1140,8 +1140,17 @@ const team = [
     .team-member:nth-child(5) .team-cutout { clip-path: url(#teamPerson5); }
     .team-member:nth-child(6) .team-cutout { clip-path: url(#teamPerson6); }
     /* Sắp lại bố cục: Lou(c1) Mai(c2) giữ nguyên; Duong lên CỘT 4 (chỗ cũ của Quang); Quang xuống HÀNG 2 thẳng cột Duong; Rosie CẠNH Quang (cột 3, hàng 2); Diep CỘT 1 HÀNG 3 (thẳng dưới Lou) */
-    .team-member:nth-child(3) { grid-column: 3; grid-row: 2; } /* Duong — hàng dưới, cạnh trái Quang */
-    .team-member:nth-child(4) { grid-column: 4; grid-row: 2; } /* Quang */
+    .team-member:nth-child(3) { grid-column: 1; grid-row: 2; } /* Duong — hàng dưới, dưới Lou */
+    .team-member:nth-child(4) { grid-column: 3; grid-row: 2; } /* Quang — hàng dưới, dưới Oanh */
+    /* Bố cục "ngẫu hứng" (Lou 12/12): so le dọc từng người thay vì thẳng hàng như form */
+    @media (min-width: 1101px) {
+      .team-member:nth-child(1) { margin-top: 0; }        /* Lou */
+      .team-member:nth-child(2) { margin-top: 6.5rem; }   /* Mai */
+      .team-member:nth-child(5) { margin-top: 1.5rem; }   /* Oanh */
+      .team-member:nth-child(6) { margin-top: 8.5rem; }   /* Linh */
+      .team-member:nth-child(3) { margin-top: -5rem; margin-left: 3rem; }   /* Duong */
+      .team-member:nth-child(4) { margin-top: -2.5rem; margin-left: 2rem; } /* Quang */
+    }
     .team-member:nth-child(5) { grid-column: 3; grid-row: 1; } /* Oanh — hàng trên, giữa Mai và Duong */
     .team-member:nth-child(6) { grid-column: 4; grid-row: 1; } /* Linh — hàng trên */
     .team-name {
@@ -1332,6 +1341,7 @@ const team = [
       .team-member:nth-child(4) { grid-column: 2 !important; grid-row: 3 !important; }  /* Quang — phải */
       .team-member:nth-child(5) { grid-column: 1 !important; grid-row: 2 !important; }  /* Oanh — trái */
       .team-member:nth-child(6) { grid-column: 2 !important; grid-row: 2 !important; }  /* Linh — phải */
+      .team-member:nth-child(2), .team-member:nth-child(6), .team-member:nth-child(4) { margin-top: 3rem !important; }  /* cột phải so le xuống */
       /* Thu nhỏ blob+người VỪA trong cột -> KHÔNG dính nhau; người & blob CÙNG bề rộng + neo đáy -> ăn khớp đáy (đầu chìa lên) như desktop */
       .team-photo { height: 188px !important; }
       .team-blob, .team-cutout { width: 150px !important; }
