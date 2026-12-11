@@ -48,7 +48,8 @@ const team = [
   { name: 'Mai Bui', role: 'Co-Founder & Director of Enrollment', img: '/images/team/mai-portrait.png' },
   { name: 'Tung Duong', role: 'Head of Training', img: '/images/team/duong-portrait.png' },
   { name: 'Quang Dang', role: 'Program Trainer', img: '/images/team/quang-portrait.png' },
-  { name: 'Rosie Nguyen', role: 'Program Trainer', img: '/images/team/rosie-portrait.png' },
+  { name: 'Oanh Pham', role: 'Director of Training', img: '' },
+  { name: 'Linh Pham', role: 'Director, IELTS Mind', img: '' },
 ];
 ---
 
@@ -1141,8 +1142,8 @@ const team = [
     /* Sắp lại bố cục: Lou(c1) Mai(c2) giữ nguyên; Duong lên CỘT 4 (chỗ cũ của Quang); Quang xuống HÀNG 2 thẳng cột Duong; Rosie CẠNH Quang (cột 3, hàng 2); Diep CỘT 1 HÀNG 3 (thẳng dưới Lou) */
     .team-member:nth-child(3) { grid-column: 4; grid-row: 1; } /* Duong */
     .team-member:nth-child(4) { grid-column: 4; grid-row: 2; } /* Quang */
-    .team-member:nth-child(5) { grid-column: 3; grid-row: 2; } /* Rosie — cạnh trái Quang */
-    .team-member:nth-child(6) { grid-column: 1; grid-row: 3; } /* Diep — thẳng dưới Lou */
+    .team-member:nth-child(5) { grid-column: 3; grid-row: 2; } /* Oanh — cạnh trái Quang */
+    .team-member:nth-child(6) { grid-column: 1; grid-row: 3; } /* Linh — thẳng dưới Lou */
     .team-name {
       font-family: var(--font-headline); font-weight: 500; color: var(--ink);
       font-size: clamp(1.15rem, 1.7vw, 1.55rem); text-transform: uppercase; letter-spacing: 0.01em;
@@ -1329,7 +1330,8 @@ const team = [
       .team-member:nth-child(2) { grid-column: 2 !important; grid-row: 1 !important; }  /* Mai */
       .team-member:nth-child(3) { grid-column: 1 / -1 !important; grid-row: 2 !important; justify-self: center !important; width: 50% !important; }  /* Duong — giữa */
       .team-member:nth-child(4) { grid-column: 2 !important; grid-row: 3 !important; }  /* Quang — phải */
-      .team-member:nth-child(5) { grid-column: 1 !important; grid-row: 3 !important; }  /* Rosie — trái */
+      .team-member:nth-child(5) { grid-column: 1 !important; grid-row: 3 !important; }  /* Oanh — trái */
+      .team-member:nth-child(6) { grid-column: 1 / -1 !important; grid-row: 4 !important; justify-self: center !important; width: 50% !important; text-align: center !important; }  /* Linh — giữa */
       /* Thu nhỏ blob+người VỪA trong cột -> KHÔNG dính nhau; người & blob CÙNG bề rộng + neo đáy -> ăn khớp đáy (đầu chìa lên) như desktop */
       .team-photo { height: 188px !important; }
       .team-blob, .team-cutout { width: 150px !important; }
