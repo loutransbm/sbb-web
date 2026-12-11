@@ -266,14 +266,13 @@ const team = [
             <p class="team-role">{m.role}</p>
           </article>
         ))}
-        <article class="team-member team-more">
-          <div class="team-photo">
-            <span class="team-blob" aria-hidden="true"></span>
-            <span class="team-more-num">+15</span>
+        <div class="team-more">
+          <span class="team-more-num">+15</span>
+          <div class="team-more-text">
+            <h3 class="team-name">And our team</h3>
+            <p class="team-role">Advisors, case officers &amp; IELTS Mind teachers</p>
           </div>
-          <h3 class="team-name">And our team</h3>
-          <p class="team-role">Advisors, case officers &amp; IELTS Mind teachers</p>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1140,16 +1139,19 @@ const team = [
     .team-member:nth-child(4) .team-blob { clip-path: url(#teamBlob4); }
     .team-member:nth-child(5) .team-blob { clip-path: url(#teamBlob5); }
     .team-member:nth-child(6) .team-blob { clip-path: url(#teamBlob6); }
-    .team-member:nth-child(7) .team-blob { clip-path: url(#teamBlob3); }
-    .team-member:nth-child(7) { grid-column: 4; grid-row: 2; }
-    .team-more .team-blob { background: radial-gradient(70% 66% at 50% 40%, rgba(242,66,11,.55) 0%, rgba(242,66,11,.22) 60%, rgba(242,66,11,.12) 100%); }
-    .team-more .team-blob::after { content: ''; }
-    .team-more-num {
-      position: absolute; left: 50%; bottom: calc(clamp(245px, 19.5vw, 345px) * 1.1 / 2); transform: translate(-50%, 50%);
-      z-index: 2; font-family: 'Inter', var(--font-headline), sans-serif; font-weight: 600;
-      font-size: clamp(4rem, 7vw, 6.5rem); letter-spacing: -0.05em; line-height: 1;
-      background: linear-gradient(180deg, #fff 30%, #ff7e34); -webkit-background-clip: text; background-clip: text; color: transparent;
+    .team-more {
+      grid-column: 1 / -1; grid-row: 3;
+      display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 2vw, 1.75rem);
+      margin-top: clamp(1rem, 3vw, 3rem); padding-top: clamp(1.5rem, 3vw, 2.5rem);
+      border-top: 1px solid rgba(255,255,255,.08);
     }
+    .team-more-num {
+      font-family: 'Inter', var(--font-headline), sans-serif; font-weight: 600;
+      font-size: clamp(3.5rem, 6vw, 5.5rem); letter-spacing: -0.05em; line-height: 1.1; padding-bottom: 0.08em;
+      background: linear-gradient(180deg, #fff 25%, #ff7e34); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .team-more-text .team-name { margin: 0 0 0.3rem; }
+    .team-more-text .team-role { margin: 0; max-width: none; }
     /* Người clip "open-top KHÍT card": thân khít viền card (hết vạch), đầu chìa ra ngoài card, không cắt đầu */
     .team-member:nth-child(1) .team-cutout { clip-path: url(#teamPerson1); }
     .team-member:nth-child(2) .team-cutout { clip-path: url(#teamPerson2); }
@@ -1168,7 +1170,6 @@ const team = [
       .team-member:nth-child(6) { margin-top: 8.5rem; }   /* Linh */
       .team-member:nth-child(3) { margin-top: -5rem; margin-left: 3rem; }   /* Duong */
       .team-member:nth-child(4) { margin-top: -2.5rem; margin-left: 2rem; } /* Quang */
-      .team-member:nth-child(7) { margin-top: -3rem; margin-left: 1rem; }   /* +15 */
     }
     .team-member:nth-child(5) { grid-column: 3; grid-row: 1; } /* Oanh — hàng trên, giữa Mai và Duong */
     .team-member:nth-child(6) { grid-column: 4; grid-row: 1; } /* Linh — hàng trên */
@@ -1361,11 +1362,10 @@ const team = [
       .team-member:nth-child(5) { grid-column: 1 !important; grid-row: 2 !important; }  /* Oanh — trái */
       .team-member:nth-child(6) { grid-column: 2 !important; grid-row: 2 !important; }  /* Linh — phải */
       .team-member:nth-child(2), .team-member:nth-child(6), .team-member:nth-child(4) { margin-top: 3rem !important; }  /* cột phải so le xuống */
-      .team-member:nth-child(7) { grid-column: 1 / -1 !important; grid-row: 4 !important; justify-self: center !important; width: 50% !important; text-align: center !important; }  /* +15 — giữa */
       /* Thu nhỏ blob+người VỪA trong cột -> KHÔNG dính nhau; người & blob CÙNG bề rộng + neo đáy -> ăn khớp đáy (đầu chìa lên) như desktop */
       .team-photo { height: 188px !important; }
       .team-blob, .team-cutout { width: 150px !important; }
-      .team-more-num { bottom: calc(150px * 1.1 / 2) !important; font-size: 3rem !important; }
+      .team-more { grid-row: 4 !important; flex-direction: column; text-align: center; gap: 0.5rem; }
     }
 
     @media (max-width: 991px) {
