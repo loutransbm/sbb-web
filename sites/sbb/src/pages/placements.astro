@@ -9,6 +9,7 @@ const APPLY_EMAIL = 'loutran.edugate@gmail.com';
 const APPLY_FORM_URL = ''; // vd: 'https://docs.google.com/forms/d/e/XXXX/viewform'
 
 const TYPE_LABELS = {
+  'j1': 'J-1 Intern / Trainee',
   'j1-intern': 'J-1 Intern', 'j1-trainee': 'J-1 Trainee', '407': 'Visa 407', 'other': 'Khác',
 };
 const fmtDate = (dt) => dt.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -16,19 +17,20 @@ const fmtDate = (dt) => dt.toLocaleDateString('vi-VN', { day: '2-digit', month: 
 const entries = await getCollection('jobs');
 const jobs = entries
   .map((e) => ({ slug: e.id, ...e.data, typeLabel: TYPE_LABELS[e.data.type] || e.data.type }))
-  .sort((a, b) => (Number(!!b.featured) - Number(!!a.featured)) || (b.published.getTime() - a.published.getTime()));
+  .sort((a, b) => (Number(!!b.featured) - Number(!!a.featured)) || (b.published.getTime() - a.published.getTime()) || (a.code || '').localeCompare(b.code || ''));
 
 // Bộ lọc suy ra từ dữ liệu
-const typeOrder = ['j1-intern', 'j1-trainee', '407', 'other'];
+const typeOrder = ['j1', 'j1-intern', 'j1-trainee', '407', 'other'];
 const types = typeOrder.filter((t) => jobs.some((j) => j.type === t));
 const fields = Array.from(new Set(jobs.map((j) => j.field))).sort();
 const countries = Array.from(new Set(jobs.map((j) => j.country)));
+const states = Array.from(new Set(jobs.flatMap((j) => j.location.replace(/, USA$/, '').split(' / '))));
 const openCount = jobs.length;
 ---
 
 <PageLayout
   title="Placements"
-  description="Bảng tin việc làm J-1 và 407 của SBB: vị trí thực tập và đào tạo tại khách sạn, nhà hàng ở Mỹ và Úc. Xem chi tiết và nộp đơn ngay trên trang."
+  description="Bảng tin việc làm J-1 của SBB: vị trí thực tập và đào tạo đang tuyển tại Mỹ, nhiều ngành từ thời trang, logistics, kế toán đến sản xuất, khách sạn. Nộp đơn ngay trên trang."
   site="sbb"
   currentPath="/placements"
 >
@@ -38,10 +40,10 @@ const openCount = jobs.length;
     <div class="container pl-hero__inner">
       <span class="pl-hero__eyebrow">SBB Placements</span>
       <h1 class="pl-hero__title"><span class="cs-text-white">FIND YOUR</span> <span class="pl-hero__accent">PLACEMENT</span></h1>
-      <p class="pl-hero__lead">Bảng tin việc làm J-1 và 407 của SBB. Vị trí thực tập và đào tạo tại khách sạn, nhà hàng ở Mỹ và Úc. Xem chi tiết và nộp đơn ngay trên trang.</p>
+      <p class="pl-hero__lead">Bảng tin việc làm J-1 của SBB, cập nhật từ các doanh nghiệp đang tuyển tại Mỹ: thời trang, logistics, kế toán, sản xuất, khách sạn và nhiều ngành khác. Xem vị trí và nộp đơn ngay trên trang.</p>
       <div class="pl-hero__stats">
         <span class="pl-stat"><b>{openCount}</b> vị trí đang mở</span>
-        <span class="pl-stat"><b>{countries.length}</b> quốc gia</span>
+        <span class="pl-stat"><b>{states.length}</b> bang tại Mỹ</span>
         <span class="pl-stat"><b>{fields.length}</b> ngành nghề</span>
       </div>
     </div>
@@ -101,7 +103,7 @@ const openCount = jobs.length;
             </div>
             <div class="pl-card__foot">
               <span class="pl-card__deadline">{j.deadline ? `Hạn nộp: ${fmtDate(j.deadline)}` : 'Tuyển liên tục'}</span>
-              <button type="button" class="pl-apply-btn" data-apply data-job={j.title} data-company={j.company}>
+              <button type="button" class="pl-apply-btn" data-apply data-job={j.code ? `${j.title} (${j.code})` : j.title} data-company={j.company}>
                 Apply
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
               </button>
