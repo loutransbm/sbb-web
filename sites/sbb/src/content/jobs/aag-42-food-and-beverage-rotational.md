@@ -1,0 +1,22 @@
+---
+code: "AAG-42"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Resort công viên nước"
+company_en: "Waterpark resort"
+image: "/images/placements/fnb_7.jpg"
+location: "Wisconsin, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Food & Beverage"
+pay: "$14/giờ"
+pay_en: "$14/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027–08/2027"
+start_en: "Start Mar–Aug 2027"
+positions: 1
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí (khoảng $112/tuần)."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available (about $112/week)."
+published: "2026-12-12"
+---

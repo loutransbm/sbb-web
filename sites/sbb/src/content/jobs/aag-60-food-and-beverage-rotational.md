@@ -1,0 +1,22 @@
+---
+code: "AAG-60"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/fnb_4.jpg"
+location: "Wisconsin, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$14/giờ"
+pay_en: "$14/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–03/2027"
+start_en: "Start Jan–Mar 2027"
+positions: 1
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí (khoảng $95/tuần)."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available (about $95/week)."
+published: "2026-12-12"
+---

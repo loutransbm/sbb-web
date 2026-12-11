@@ -1,0 +1,22 @@
+---
+code: "AAG-21"
+source: "aag"
+title: "Hospitality Rotational"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/frontdesk_3.jpg"
+location: "Virginia, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Hotel Operations"
+pay: "$17/giờ"
+pay_en: "$17/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 06/2027–07/2027"
+start_en: "Start Jun–Jul 2027"
+positions: 1
+summary: "Luân chuyển các bộ phận phục vụ khách, làm quen vận hành khách sạn, resort ở Mỹ. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through guest-facing departments and learn how a US hotel or resort runs. Company housing available."
+published: "2026-12-12"
+---

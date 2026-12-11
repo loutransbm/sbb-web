@@ -1,0 +1,22 @@
+---
+code: "AAG-14"
+source: "aag"
+title: "Culinary Kitchen Rotation (Trainee)"
+company: "Khách sạn"
+company_en: "Hotel"
+image: "/images/placements/pastry_4.jpg"
+location: "Texas, USA"
+country: "Mỹ"
+type: "j1-trainee"
+field: "Culinary"
+pay: "$19/giờ"
+pay_en: "$19/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành đến 04/2027"
+start_en: "Start by Apr 2027"
+positions: 4
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen."
+published: "2026-12-12"
+---

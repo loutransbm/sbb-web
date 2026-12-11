@@ -1,0 +1,22 @@
+---
+code: "AAG-08"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/pastry_3.jpg"
+location: "Nebraska, USA"
+country: "Mỹ"
+type: "j1"
+field: "Culinary"
+pay: "$15/giờ"
+pay_en: "$15/hour"
+duration: "4 tháng"
+duration_en: "4 months"
+start: "Khởi hành 01/2027–04/2027"
+start_en: "Start Jan–Apr 2027"
+positions: 2
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen. Company housing available."
+published: "2026-12-12"
+---

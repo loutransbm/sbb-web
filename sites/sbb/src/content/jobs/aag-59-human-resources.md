@@ -1,0 +1,21 @@
+---
+code: "AAG-59"
+source: "aag"
+title: "Human Resources"
+company: "Khách sạn"
+company_en: "Hotel"
+location: "Florida, USA"
+country: "Mỹ"
+type: "j1"
+field: "Hotel Operations"
+pay: "$22/giờ"
+pay_en: "$22/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 12/2026–02/2027"
+start_en: "Start Dec–Feb 2027"
+positions: 1
+summary: "Hỗ trợ nhân sự cho công ty quản lý khách sạn: tuyển dụng, hồ sơ, đào tạo."
+summary_en: "HR support at a hotel management company: recruiting, records and training."
+published: "2026-12-12"
+---

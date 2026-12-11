@@ -1,0 +1,22 @@
+---
+code: "AAG-41"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort công viên nước"
+company_en: "Waterpark resort"
+image: "/images/placements/pastry_1.jpg"
+location: "Wisconsin, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Culinary"
+pay: "$14/giờ"
+pay_en: "$14/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027–05/2027"
+start_en: "Start Mar–May 2027"
+positions: 2
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ. Có nhà ở doanh nghiệp bố trí (khoảng $112/tuần)."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen. Company housing available (about $112/week)."
+published: "2026-12-12"
+---

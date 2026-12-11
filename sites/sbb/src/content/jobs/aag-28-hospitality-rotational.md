@@ -1,0 +1,22 @@
+---
+code: "AAG-28"
+source: "aag"
+title: "Hospitality Rotational"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/resort_0.jpg"
+location: "South Carolina, USA"
+country: "Mỹ"
+type: "j1"
+field: "Hotel Operations"
+pay: "$17/giờ"
+pay_en: "$17/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–03/2027"
+start_en: "Start Jan–Mar 2027"
+positions: 1
+summary: "Luân chuyển các bộ phận phục vụ khách, làm quen vận hành khách sạn, resort ở Mỹ."
+summary_en: "Rotate through guest-facing departments and learn how a US hotel or resort runs."
+published: "2026-12-12"
+---

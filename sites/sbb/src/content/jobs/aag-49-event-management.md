@@ -1,0 +1,22 @@
+---
+code: "AAG-49"
+source: "aag"
+title: "Event Management"
+company: "Resort công viên nước"
+company_en: "Waterpark resort"
+image: "/images/placements/events_0.jpg"
+location: "Ohio, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Hotel Operations"
+pay: "$13/giờ"
+pay_en: "$13/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027–11/2027"
+start_en: "Start Mar–Nov 2027"
+positions: 2
+summary: "Hỗ trợ tổ chức sự kiện, tiệc và hội nghị, từ chuẩn bị đến vận hành. Có nhà ở doanh nghiệp bố trí (khoảng $112/tuần)."
+summary_en: "Help plan and run events, banquets and conferences. Company housing available (about $112/week)."
+published: "2026-12-12"
+---

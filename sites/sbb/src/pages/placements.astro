@@ -77,36 +77,35 @@ const openCount = jobs.length;
       <div class="pl-grid">
         {jobs.map((j) => (
           <article class="pl-card" data-type={j.type} data-field={j.field} data-text={`${j.title} ${j.company} ${j.location} ${j.field}`.toLowerCase()}>
-            {j.featured && <span class="pl-card__flag">Nổi bật</span>}
-            <div class="pl-card__top">
-              {j.logo
-                ? <span class="pl-card__logo pl-card__logo--img"><img src={j.logo} alt={j.company} loading="lazy" onerror="this.closest('.pl-card__logo').classList.remove('pl-card__logo--img');this.remove()" /></span>
-                : <span class="pl-card__logo">{j.company.trim().slice(0, 1)}</span>}
-              <div class="pl-card__co">
-                <span class="pl-card__company">{j.company}</span>
-                <span class="pl-card__loc">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                  {j.location}
-                </span>
+            <div class="pl-card__media">
+              {j.image ? <img src={j.image} alt="" loading="lazy" decoding="async" /> : <span class="pl-card__ph" aria-hidden="true">{j.field}</span>}
+              <span class="pl-card__shade" aria-hidden="true"></span>
+              <div class="pl-card__chips">
+                <span class="pl-chip pl-chip--type">{j.typeLabel}</span>
+                {j.featured && <span class="pl-chip pl-chip--hot">Nổi bật</span>}
               </div>
+              {j.pay && (<div class="pl-card__pay"><small>Lương</small><b>{j.pay}</b></div>)}
             </div>
-            <h3 class="pl-card__title">{j.title}</h3>
-            <div class="pl-card__badges">
-              <span class="pl-badge pl-badge--type">{j.typeLabel}</span>
-              <span class="pl-badge">{j.field}</span>
-            </div>
-            {j.summary && <p class="pl-card__summary">{j.summary}</p>}
-            <div class="pl-card__facts">
-              {j.pay && (<span class="pl-fact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10a2.5 2 0 0 1 5 0c0 2.5-5 1.5-5 4a2.5 2 0 0 0 5 0"/></svg>{j.pay}</span>)}
-              {j.duration && (<span class="pl-fact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>{j.duration}</span>)}
-              {j.positions && (<span class="pl-fact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 7a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>{j.positions} suất</span>)}
-            </div>
-            <div class="pl-card__foot">
-              <span class="pl-card__deadline">{j.deadline ? `Hạn nộp: ${fmtDate(j.deadline)}` : 'Tuyển liên tục'}</span>
-              <button type="button" class="pl-apply-btn" data-apply data-job={j.code ? `${j.title} (${j.code})` : j.title} data-company={j.company}>
-                Apply
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-              </button>
+            <div class="pl-card__body">
+              <div class="pl-card__meta">
+                <span class="pl-card__company">{j.company}</span>
+                <span class="pl-card__loc"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>{j.location}</span>
+              </div>
+              <h3 class="pl-card__title">{j.title}</h3>
+              {j.summary && <p class="pl-card__summary">{j.summary}</p>}
+              <div class="pl-card__facts">
+                <span class="pl-fact pl-fact--field">{j.field}</span>
+                {j.start && (<span class="pl-fact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>{j.start}</span>)}
+                {j.duration && (<span class="pl-fact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>{j.duration}</span>)}
+                {j.positions && (<span class="pl-fact"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 7a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>{j.positions} suất</span>)}
+              </div>
+              <div class="pl-card__foot">
+                <span class="pl-card__deadline">{j.deadline ? `Hạn nộp: ${fmtDate(j.deadline)}` : 'Tuyển liên tục'}</span>
+                <button type="button" class="pl-apply-btn" data-apply data-job={j.code ? `${j.title} (${j.code})` : j.title} data-company={j.company}>
+                  Apply
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
             </div>
           </article>
         ))}
@@ -329,28 +328,33 @@ const openCount = jobs.length;
 
   /* Lưới job */
   .pl-grid { display: grid; gap: clamp(1.3rem, 2vw, 2rem); grid-template-columns: repeat(3, 1fr); }
-  .pl-card { position: relative; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,0.10); border-radius: 24px; background: transparent; padding: clamp(1.6rem, 2.2vw, 2.1rem); box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: border-color .4s ease, transform .4s ease, box-shadow .4s ease; }
-  .pl-card:hover { border-color: rgba(242,66,11,0.55); transform: translateY(-4px); box-shadow: 0 26px 60px -24px rgba(0,0,0,0.5); }
-  .pl-card__flag { position: absolute; top: 1.2rem; right: 1.2rem; font-family: var(--font-headline); font-weight: 600; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #f2420b; background: rgba(242,66,11,0.12); border: 1px solid rgba(242,66,11,0.4); border-radius: 999px; padding: 0.24rem 0.6rem; }
-  .pl-card__top { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
-  .pl-card__logo { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1.2rem; color: #fff; background: linear-gradient(150deg, #f2420b, #7a1f05); overflow: hidden; }
-  .pl-card__logo--img { background: #1a0d08; }
-  .pl-card__logo img { width: 100%; height: 100%; object-fit: cover; }
-  .pl-card__co { min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
-  .pl-card__company { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.95rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pl-card__loc { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'Inter', sans-serif; font-weight: 300; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
-  .pl-card__loc svg { flex: 0 0 auto; }
-  .pl-card__title { font-family: 'Inter', sans-serif; font-weight: 500; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; color: #fff; margin: 0 0 0.9rem; }
-  .pl-card__badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-  .pl-badge { font-family: var(--font-headline); font-weight: 600; font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 0.28rem 0.7rem; }
-  .pl-badge--type { color: #f2420b; border-color: rgba(242,66,11,0.45); }
-  .pl-card__summary { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.58); margin: 0 0 1.2rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .pl-card__facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-bottom: 1.3rem; }
-  .pl-fact { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.82rem; color: rgba(255,255,255,0.72); }
-  .pl-fact svg { flex: 0 0 auto; color: #f2420b; }
-  .pl-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .pl-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: linear-gradient(165deg, rgba(80,52,42,.40), rgba(34,20,15,.46) 34%, rgba(17,10,7,.50) 72%, rgba(30,16,12,.47)); border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 18px 40px -18px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.12); transition: border-color .4s ease, transform .4s ease, box-shadow .4s ease; }
+  .pl-card:hover { border-color: rgba(229,81,15,0.6); transform: translateY(-5px); box-shadow: 0 30px 60px -24px rgba(0,0,0,.75), 0 0 60px -10px rgba(229,81,15,.28); }
+  .pl-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(150deg, #571805, #1a0703); }
+  .pl-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .8s cubic-bezier(.2,.7,.2,1); filter: saturate(1.05) contrast(1.03); }
+  .pl-card:hover .pl-card__media img { transform: scale(1.08); }
+  .pl-card__ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -0.03em; text-transform: uppercase; color: rgba(255,255,255,.14); background: radial-gradient(120% 90% at 80% 110%, #e5510f 0%, #ad340a 30%, #571805 60%, #1a0703 100%); }
+  .pl-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,8,6,.35) 0%, rgba(17,8,6,0) 30%, rgba(17,8,6,0) 50%, rgba(17,8,6,.88) 100%); }
+  .pl-card__chips { position: absolute; top: 0.9rem; left: 0.9rem; right: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pl-chip { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: rgba(17,8,6,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 0.32rem 0.7rem; }
+  .pl-chip--type { background: linear-gradient(180deg, #ff7e34, #e5510f); border-color: transparent; box-shadow: 0 6px 18px -6px rgba(229,81,15,.7); }
+  .pl-chip--hot { color: #ffd2b8; }
+  .pl-card__pay { position: absolute; left: 1rem; bottom: 0.85rem; display: flex; flex-direction: column; line-height: 1.1; }
+  .pl-card__pay small { font-family: 'Inter', sans-serif; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .pl-card__pay b { font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(1.35rem, 1.9vw, 1.75rem); letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+  .pl-card__body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem clamp(1.2rem, 1.8vw, 1.6rem) 1.35rem; }
+  .pl-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.55rem; }
+  .pl-card__company { min-width: 0; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.8rem; color: #ff9a62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-card__loc { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.3rem; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+  .pl-card__title { font-family: 'Inter', sans-serif; font-weight: 500; font-size: clamp(1.15rem, 1.45vw, 1.35rem); line-height: 1.25; letter-spacing: -0.02em; color: #fff; margin: 0 0 0.6rem; }
+  .pl-card__summary { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 0.88rem; line-height: 1.55; color: rgba(255,255,255,0.62); margin: 0 0 1rem; max-width: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pl-card__facts { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.1rem; }
+  .pl-fact { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.76rem; color: rgba(255,255,255,0.8); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 0.3rem 0.65rem; }
+  .pl-fact svg { flex: 0 0 auto; color: #ff7e34; }
+  .pl-fact--field { color: #ffb78f; border-color: rgba(229,81,15,.35); background: rgba(229,81,15,.1); }
+  .pl-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
   .pl-card__deadline { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 0.78rem; color: rgba(255,255,255,0.5); }
-  .pl-apply-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.02em; color: #fff; background: linear-gradient(180deg, #ff5c26, #f2420b); border: 0; border-radius: 999px; padding: 0.6rem 1.1rem; box-shadow: 0 10px 24px -10px rgba(242,66,11,0.5); transition: gap .25s ease, transform .2s ease; }
+  .pl-apply-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.02em; color: #fff; background: linear-gradient(180deg, #ff7e34, #e5510f); border: 0; border-radius: 999px; padding: 0.6rem 1.1rem; box-shadow: 0 10px 24px -10px rgba(229,81,15,0.6); transition: gap .25s ease, transform .2s ease; }
   .pl-apply-btn:hover { gap: 0.65rem; transform: translateY(-1px); }
   .pl-card[hidden] { display: none !important; }
   .pl-empty { text-align: center; color: rgba(255,255,255,0.55); padding: 2.5rem 0 0; font-size: 1rem; }

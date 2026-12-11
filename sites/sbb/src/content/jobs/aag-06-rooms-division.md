@@ -1,0 +1,22 @@
+---
+code: "AAG-06"
+source: "aag"
+title: "Rooms Division"
+company: "Khu nghỉ dưỡng di sản"
+company_en: "Historic estate resort"
+image: "/images/placements/hotelroom_0.jpg"
+location: "North Carolina, USA"
+country: "Mỹ"
+type: "j1"
+field: "Hotel Operations"
+pay: "$18/giờ"
+pay_en: "$18/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027"
+start_en: "Start Mar 2027"
+positions: 1
+summary: "Luân chuyển khối phòng: lễ tân, buồng phòng, chăm sóc khách lưu trú. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through the rooms division: front desk, housekeeping and guest care. Company housing available."
+published: "2026-12-12"
+---

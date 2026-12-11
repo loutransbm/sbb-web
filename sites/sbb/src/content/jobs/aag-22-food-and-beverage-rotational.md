@@ -1,0 +1,22 @@
+---
+code: "AAG-22"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/fnb_2.jpg"
+location: "Texas, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$7,25/giờ"
+pay_en: "$7.25/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027"
+start_en: "Start Jan 2027"
+positions: 4
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí (khoảng $400/tháng)."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available (about $400/month)."
+published: "2026-12-12"
+---

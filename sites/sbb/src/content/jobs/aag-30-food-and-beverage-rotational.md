@@ -1,0 +1,22 @@
+---
+code: "AAG-30"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/fnb_5.jpg"
+location: "Virginia, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$15/giờ"
+pay_en: "$15/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 04/2027–06/2027"
+start_en: "Start Apr–Jun 2027"
+positions: 8
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí (khoảng $100/tuần)."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available (about $100/week)."
+published: "2026-12-12"
+---

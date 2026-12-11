@@ -1,0 +1,22 @@
+---
+code: "AAG-70"
+source: "aag"
+title: "Hospitality Rotational"
+company: "Khách sạn"
+company_en: "Hotel"
+image: "/images/placements/resort_2.jpg"
+location: "Florida, USA"
+country: "Mỹ"
+type: "j1"
+field: "Hotel Operations"
+pay: "$17/giờ"
+pay_en: "$17/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–03/2027"
+start_en: "Start Jan–Mar 2027"
+positions: 2
+summary: "Luân chuyển các bộ phận phục vụ khách, làm quen vận hành khách sạn, resort ở Mỹ."
+summary_en: "Rotate through guest-facing departments and learn how a US hotel or resort runs."
+published: "2026-12-12"
+---

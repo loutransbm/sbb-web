@@ -1,5 +1,6 @@
 ---
 code: "SBB-69"
+source: "gis"
 title: "Admin Intern"
 company: "Công ty phân phối thực phẩm"
 company_en: "Food distributor"
@@ -12,5 +13,5 @@ pay_en: "Discussed at interview"
 positions: 1
 summary: "Hành chính cho công ty phân phối thực phẩm châu Á."
 summary_en: "Admin at an Asian food distributor."
-published: 2026-12-12
+published: "2026-12-12"
 ---

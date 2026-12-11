@@ -1,0 +1,22 @@
+---
+code: "AAG-11"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Khách sạn"
+company_en: "Hotel"
+image: "/images/placements/bar_2.jpg"
+location: "Florida, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$15/giờ"
+pay_en: "$15/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành đến 02/2027"
+start_en: "Start by Feb 2027"
+positions: 1
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards."
+published: "2026-12-12"
+---

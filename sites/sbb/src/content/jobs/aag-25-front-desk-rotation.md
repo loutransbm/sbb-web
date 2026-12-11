@@ -1,0 +1,22 @@
+---
+code: "AAG-25"
+source: "aag"
+title: "Front Desk Rotation"
+company: "Khách sạn"
+company_en: "Hotel"
+image: "/images/placements/frontdesk_4.jpg"
+location: "Texas, USA"
+country: "Mỹ"
+type: "j1"
+field: "Hotel Operations"
+pay: "$17,50/giờ"
+pay_en: "$17.50/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–03/2027"
+start_en: "Start Jan–Mar 2027"
+positions: 2
+summary: "Luân chuyển lễ tân và các bộ phận tiền sảnh: đón khách, check-in, xử lý yêu cầu."
+summary_en: "Rotate through the front desk and front office: arrivals, check-ins and guest requests."
+published: "2026-12-12"
+---

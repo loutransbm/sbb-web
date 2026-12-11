@@ -1,0 +1,22 @@
+---
+code: "AAG-67"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Resort nghỉ dưỡng & spa"
+company_en: "Wellness resort and spa"
+image: "/images/placements/bar_1.jpg"
+location: "Texas, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$18/giờ"
+pay_en: "$18/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 10/2027–11/2027"
+start_en: "Start Oct–Nov 2027"
+positions: 5
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards."
+published: "2026-12-12"
+---

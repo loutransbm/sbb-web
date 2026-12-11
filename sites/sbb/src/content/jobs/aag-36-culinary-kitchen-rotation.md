@@ -1,0 +1,22 @@
+---
+code: "AAG-36"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/culinary_6.jpg"
+location: "Colorado, USA"
+country: "Mỹ"
+type: "j1"
+field: "Culinary"
+pay: "$19/giờ"
+pay_en: "$19/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–05/2027"
+start_en: "Start Jan–May 2027"
+positions: 25
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen."
+published: "2026-12-12"
+---

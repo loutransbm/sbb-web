@@ -87,6 +87,8 @@ const jobs = defineCollection({
     company: z.string(),               // mô tả loại DN (ẩn danh), vd "Nhà máy linh kiện ô tô"
     company_en: z.string().optional(),               // host/nhà tuyển dụng
     logo: z.string().optional(),       // logo host (optional; thiếu -> monogram)
+    image: z.string().optional(),      // ảnh đầu thẻ
+    source: z.string().optional(),     // nguồn tin nội bộ: gis | aag
     location: z.string(),              // "Orlando, FL, USA"
     country: z.string().default('Mỹ'), // để lọc theo nước
     type: z.enum(['j1', 'j1-intern', 'j1-trainee', '407', 'other']), // chương trình/visa
@@ -94,6 +96,9 @@ const jobs = defineCollection({
     pay: z.string().optional(),        // "$15/giờ" hoặc "$2,600/tháng"
     pay_en: z.string().optional(),
     duration: z.string().optional(),   // "12 tháng"
+    duration_en: z.string().optional(),
+    start: z.string().optional(),      // "Từ 01/2027"
+    start_en: z.string().optional(),
     positions: z.number().optional(),  // số suất
     deadline: z.coerce.date().optional(),
     summary: z.string().optional(),    // mô tả ngắn (card)

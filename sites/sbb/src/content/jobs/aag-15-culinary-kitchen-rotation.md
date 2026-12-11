@@ -1,0 +1,22 @@
+---
+code: "AAG-15"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort nghỉ dưỡng & spa"
+company_en: "Wellness resort and spa"
+image: "/images/placements/culinary_0.jpg"
+location: "Florida, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Culinary"
+pay: "$17/giờ"
+pay_en: "$17/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–03/2027"
+start_en: "Start Jan–Mar 2027"
+positions: 3
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen."
+published: "2026-12-12"
+---

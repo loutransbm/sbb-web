@@ -1,5 +1,6 @@
 ---
 code: "SBB-57"
+source: "gis"
 title: "Fashion / Graphic Design Intern"
 company: "Công ty thời trang nữ"
 company_en: "Women's fashion company"
@@ -12,5 +13,5 @@ pay_en: "Discussed at interview"
 positions: 1
 summary: "Thiết kế thời trang hoặc đồ họa."
 summary_en: "Fashion or graphic design."
-published: 2026-12-12
+published: "2026-12-12"
 ---

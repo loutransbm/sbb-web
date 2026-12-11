@@ -1,5 +1,6 @@
 ---
 code: "SBB-31"
+source: "gis"
 title: "Marketing Intern"
 company: "Công ty lữ hành"
 company_en: "Travel agency"
@@ -12,5 +13,5 @@ pay_en: "Discussed at interview"
 positions: 1
 summary: "Marketing cho công ty lữ hành."
 summary_en: "Marketing at a travel agency."
-published: 2026-12-12
+published: "2026-12-12"
 ---

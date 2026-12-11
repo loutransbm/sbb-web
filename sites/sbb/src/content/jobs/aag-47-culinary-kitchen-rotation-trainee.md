@@ -1,0 +1,22 @@
+---
+code: "AAG-47"
+source: "aag"
+title: "Culinary Kitchen Rotation (Trainee)"
+company: "Resort công viên nước"
+company_en: "Waterpark resort"
+image: "/images/placements/pastry_2.jpg"
+location: "Ohio, USA"
+country: "Mỹ"
+type: "j1-trainee"
+field: "Culinary"
+pay: "$16/giờ"
+pay_en: "$16/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027–08/2027"
+start_en: "Start Mar–Aug 2027"
+positions: 1
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ. Có nhà ở doanh nghiệp bố trí (khoảng $112/tuần)."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen. Company housing available (about $112/week)."
+published: "2026-12-12"
+---

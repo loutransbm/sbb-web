@@ -1,0 +1,22 @@
+---
+code: "AAG-32"
+source: "aag"
+title: "Culinary Pastry (Trainee)"
+company: "Nhà hàng"
+company_en: "Restaurant group"
+image: "/images/placements/pastry_7.jpg"
+location: "Florida, USA"
+country: "Mỹ"
+type: "j1-trainee"
+field: "Culinary"
+pay: "$20/giờ"
+pay_en: "$20/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027"
+start_en: "Start Mar 2027"
+positions: 2
+summary: "Làm bánh ngọt, tráng miệng trong bếp chuyên nghiệp, học kỹ thuật và chuẩn trình bày của Mỹ."
+summary_en: "Pastry and dessert work in a professional kitchen, learning US technique and plating standards."
+published: "2026-12-12"
+---

@@ -1,5 +1,6 @@
 ---
 code: "SBB-38"
+source: "gis"
 title: "Graphic Design / Online Orders"
 company: "Nhà sản xuất tất"
 company_en: "Sock manufacturer"
@@ -12,5 +13,5 @@ pay_en: "Discussed at interview"
 positions: 1
 summary: "Thiết kế đồ họa và xử lý đơn online cho nhà sản xuất tất."
 summary_en: "Graphic design and online orders at a sock manufacturer."
-published: 2026-12-12
+published: "2026-12-12"
 ---

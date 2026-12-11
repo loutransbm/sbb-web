@@ -1,0 +1,22 @@
+---
+code: "AAG-10"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Nhà hàng"
+company_en: "Restaurant group"
+image: "/images/placements/culinary_6.jpg"
+location: "New York, USA"
+country: "Mỹ"
+type: "j1"
+field: "Culinary"
+pay: "$17,50/giờ"
+pay_en: "$17.50/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 12/2026–01/2027"
+start_en: "Start Dec–Jan 2027"
+positions: 1
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen."
+published: "2026-12-12"
+---

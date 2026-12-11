@@ -1,0 +1,22 @@
+---
+code: "AAG-52"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Trung tâm hội nghị"
+company_en: "Conference center"
+image: "/images/placements/fnb_1.jpg"
+location: "Alabama, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$7,25/giờ"
+pay_en: "$7.25/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–04/2027"
+start_en: "Start Jan–Apr 2027"
+positions: 5
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available."
+published: "2026-12-12"
+---

@@ -1,0 +1,22 @@
+---
+code: "AAG-53"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Khách sạn"
+company_en: "Hotel"
+image: "/images/placements/bar_7.jpg"
+location: "Alabama, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$7,25/giờ"
+pay_en: "$7.25/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 06/2027"
+start_en: "Start Jun 2027"
+positions: 8
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí (khoảng $786.63/tháng)."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available (about $786.63/month)."
+published: "2026-12-12"
+---

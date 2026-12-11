@@ -1,0 +1,22 @@
+---
+code: "AAG-69"
+source: "aag"
+title: "Guest Services Rotation"
+company: "Resort nghỉ dưỡng & spa"
+company_en: "Wellness resort and spa"
+image: "/images/placements/frontdesk_0.jpg"
+location: "South Carolina, USA"
+country: "Mỹ"
+type: "j1"
+field: "Hotel Operations"
+pay: "$15/giờ"
+pay_en: "$15/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 06/2027–07/2027"
+start_en: "Start Jun–Jul 2027"
+positions: 2
+summary: "Luân chuyển các bộ phận phục vụ khách, làm quen vận hành khách sạn, resort ở Mỹ. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through guest-facing departments and learn how a US hotel or resort runs. Company housing available."
+published: "2026-12-12"
+---

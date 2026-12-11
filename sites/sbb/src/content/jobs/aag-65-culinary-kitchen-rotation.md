@@ -1,0 +1,22 @@
+---
+code: "AAG-65"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/pastry_5.jpg"
+location: "Montana, USA"
+country: "Mỹ"
+type: "j1"
+field: "Culinary"
+pay: "$20/giờ"
+pay_en: "$20/hour"
+duration: "6 tháng"
+duration_en: "6 months"
+start: "Khởi hành 04/2027–05/2027"
+start_en: "Start Apr–May 2027"
+positions: 6
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ. Có nhà ở doanh nghiệp bố trí (khoảng $350/tháng)."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen. Company housing available (about $350/month)."
+published: "2026-12-12"
+---

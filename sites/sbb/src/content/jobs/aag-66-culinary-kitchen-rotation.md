@@ -1,0 +1,22 @@
+---
+code: "AAG-66"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort nghỉ dưỡng & spa"
+company_en: "Wellness resort and spa"
+image: "/images/placements/culinary_7.jpg"
+location: "Texas, USA"
+country: "Mỹ"
+type: "j1"
+field: "Culinary"
+pay: "$18/giờ"
+pay_en: "$18/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 10/2027–11/2027"
+start_en: "Start Oct–Nov 2027"
+positions: 10
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen."
+published: "2026-12-12"
+---

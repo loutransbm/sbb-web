@@ -1,0 +1,22 @@
+---
+code: "AAG-58"
+source: "aag"
+title: "Food and Beverage Rotational"
+company: "Casino resort"
+company_en: "Casino resort"
+image: "/images/placements/fnb_3.jpg"
+location: "Nevada, USA"
+country: "Mỹ"
+type: "j1"
+field: "Food & Beverage"
+pay: "$12/giờ"
+pay_en: "$12/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 01/2027–03/2027"
+start_en: "Start Jan–Mar 2027"
+positions: 7
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards."
+published: "2026-12-12"
+---

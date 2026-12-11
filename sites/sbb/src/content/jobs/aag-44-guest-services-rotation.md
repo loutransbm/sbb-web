@@ -1,0 +1,22 @@
+---
+code: "AAG-44"
+source: "aag"
+title: "Guest Services Rotation"
+company: "Resort công viên nước"
+company_en: "Waterpark resort"
+image: "/images/placements/resort_1.jpg"
+location: "Wisconsin, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Hotel Operations"
+pay: "$14/giờ"
+pay_en: "$14/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027–08/2027"
+start_en: "Start Mar–Aug 2027"
+positions: 1
+summary: "Luân chuyển các bộ phận phục vụ khách, làm quen vận hành khách sạn, resort ở Mỹ. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through guest-facing departments and learn how a US hotel or resort runs. Company housing available."
+published: "2026-12-12"
+---

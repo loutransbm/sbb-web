@@ -1,0 +1,22 @@
+---
+code: "AAG-29"
+source: "aag"
+title: "Culinary Kitchen Rotation"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/pastry_6.jpg"
+location: "Virginia, USA"
+country: "Mỹ"
+type: "j1"
+field: "Culinary"
+pay: "$17/giờ"
+pay_en: "$17/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 04/2027–06/2027"
+start_en: "Start Apr–Jun 2027"
+positions: 10
+summary: "Luân chuyển qua các khu bếp: bếp nóng, bếp lạnh, bếp tiệc, học quy trình bếp chuyên nghiệp ở Mỹ. Có nhà ở doanh nghiệp bố trí (khoảng $100/tuần)."
+summary_en: "Rotate through hot line, garde manger and banquet kitchens and learn a professional US kitchen. Company housing available (about $100/week)."
+published: "2026-12-12"
+---

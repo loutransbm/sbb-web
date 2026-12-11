@@ -1,0 +1,22 @@
+---
+code: "AAG-01"
+source: "aag"
+title: "F&B Outlet Supervisor Trainee"
+company: "Resort"
+company_en: "Resort"
+image: "/images/placements/bar_0.jpg"
+location: "Montana, USA"
+country: "Mỹ"
+type: "j1-trainee"
+field: "Food & Beverage"
+pay: "$26.000/năm"
+pay_en: "$26,000/year"
+duration: "6 tháng"
+duration_en: "6 months"
+start: "Khởi hành 04/2027"
+start_en: "Start Apr 2027"
+positions: 1
+summary: "Luân chuyển các khu nhà hàng, bar, phục vụ tiệc, học chuẩn phục vụ khách quốc tế. Có nhà ở doanh nghiệp bố trí (khoảng $400/tháng)."
+summary_en: "Rotate through restaurants, bars and banquets and learn international service standards. Company housing available (about $400/month)."
+published: "2026-12-12"
+---

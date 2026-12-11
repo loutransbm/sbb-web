@@ -1,0 +1,22 @@
+---
+code: "AAG-64"
+source: "aag"
+title: "Front Desk Rotation"
+company: "Khách sạn"
+company_en: "Hotel"
+image: "/images/placements/frontdesk_7.jpg"
+location: "Utah, USA"
+country: "Mỹ"
+type: "j1-intern"
+field: "Hotel Operations"
+pay: "$12/giờ"
+pay_en: "$12/hour"
+duration: "12 tháng"
+duration_en: "12 months"
+start: "Khởi hành 03/2027–05/2027"
+start_en: "Start Mar–May 2027"
+positions: 6
+summary: "Luân chuyển lễ tân và các bộ phận tiền sảnh: đón khách, check-in, xử lý yêu cầu. Có nhà ở doanh nghiệp bố trí."
+summary_en: "Rotate through the front desk and front office: arrivals, check-ins and guest requests. Company housing available."
+published: "2026-12-12"
+---
